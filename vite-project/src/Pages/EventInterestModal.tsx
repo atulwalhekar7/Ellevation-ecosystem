@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { submitRegistration } from "../Emailjs/submitRegistration";
-import type { EventItem } from "./eventsData";
+import type { EventItem } from "./EventsData";
 
 
 /* ─────────────────────────────────────────────────────────────────────────

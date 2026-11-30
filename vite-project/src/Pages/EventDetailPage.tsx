@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import EventInterestModal from "./EventInterestModal";
-import { EVENTS, EVENT_CTA, type EventItem } from "./eventsData";
+import { EVENTS, type EventItem } from "./EventsData";
 import DEFAULT_IMAGE from "../../src/assets/Ms Ellevation/_74A8938.jpg";
 
 const href = (e: EventItem) => `/events/${e.id}`;

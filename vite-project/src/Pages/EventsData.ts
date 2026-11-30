@@ -26,6 +26,7 @@ export type EventItem = {
   address?: string;       // e.g. "Burswood, WA"
   priceFrom?: string;     // e.g. "From $53.56"
   image?: string;         // per-event image (import path)
+  ticketUrl?: string;     // external ticket link
   overview?: string[];    // paragraphs
   highlights?: string[];  // bullet points ("What to expect")
   whoFor?: string[];      // bullet points ("Who it's for")

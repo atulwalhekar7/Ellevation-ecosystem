@@ -6,7 +6,7 @@ import {
   EVENT_CTA,
   type EventCategory,
   type EventItem,
-} from "./eventsData";
+} from "./EventsData";
 
 /* ── ONE image for ALL event cards ──────────────────────────────────────
    Later: put your approved 16:9 event image in src/assets and change ONLY

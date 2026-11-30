@@ -13,8 +13,8 @@ import homeImage from "../assets/Ms Ellevation/Home Banner.jpeg";
 import homeImage2 from "../assets/Ms Ellevation/AdobeStock_497266942.jpeg";
 import homeImage3 from "../assets/Ms Ellevation/AdobeStock_589576704.jpeg";
 import homeImage4 from "../assets/Ms Ellevation/AdobeStock_1271539281.jpeg";
-import { EVENTS, EVENT_CATEGORIES, EVENT_CTA } from "./eventsData";
-import type { EventItem, EventCategory } from "./eventsData";
+import { EVENTS, EVENT_CATEGORIES, EVENT_CTA } from "./EventsData";
+import type { EventItem, EventCategory } from "./EventsData";
 import EventInterestModal from "./EventInterestModal";
 import EVENT_IMAGE from "../../src/assets/Ms Ellevation/_74A8938.jpg";
 

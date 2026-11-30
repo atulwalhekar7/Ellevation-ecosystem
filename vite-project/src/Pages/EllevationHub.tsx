@@ -8,8 +8,8 @@ import { submitRegistration } from "../Emailjs/submitRegistration";
 import { submitMembership, submitConnect } from "../Emailjs/Submithubform";
 import { JoinDirectorySection } from "./DirectoryPages";
 import DirectoryExplorer from "./DirectoryExplorer";
-import { EVENTS, EVENT_CATEGORIES, EVENT_CTA } from "./eventsData";
-import type { EventItem, EventCategory } from "./eventsData";
+import { EVENTS, EVENT_CATEGORIES, EVENT_CTA } from "./EventsData";
+import type { EventItem, EventCategory } from "./EventsData";
 import EventInterestModal from "./EventInterestModal";
 import EventImg from "../../src/assets/Ms Ellevation/_74A8938.jpg";  
 
