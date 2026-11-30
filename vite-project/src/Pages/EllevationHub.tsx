@@ -6,7 +6,8 @@ import hubLogoLight from "../assets/hub-logo.png";
 import hubLogoDark from "../assets/Ellevation-darkmode-logo.png";
 import { submitRegistration } from "../Emailjs/submitRegistration";
 import { submitMembership, submitConnect } from "../Emailjs/Submithubform";
-import { DirectoryCategoriesSection, JoinDirectorySection } from "./DirectoryPages";
+import { JoinDirectorySection } from "./DirectoryPages";
+import DirectoryExplorer from "./DirectoryExplorer";
 import { EVENTS, EVENT_CATEGORIES, EVENT_CTA } from "./eventsData";
 import type { EventItem, EventCategory } from "./eventsData";
 import EventInterestModal from "./EventInterestModal";
@@ -4042,7 +4043,7 @@ export default function EllevationHub() {
         {page === "home"          && <HomeSection nav={nav} />}
         {page === "about"         && <AboutSection nav={nav} />}
         {page === "membership"    && <MembershipSection />}
-{page === "directory"      && <DirectoryCategoriesSection nav={nav} />}
+{page === "directory" && <DirectoryExplorer nav={nav} />}
 {page === "join-directory" && <JoinDirectorySection nav={nav} />}
         {page === "programs"      && <ProgramsSection nav={nav} />}
         {page === "opportunities" && <OpportunitiesSection nav={nav} />}
