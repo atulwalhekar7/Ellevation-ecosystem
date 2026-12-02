@@ -1,7 +1,5 @@
 import { useState, useMemo, useRef } from "react";
 import { submitRegistration } from "../Emailjs/submitRegistration";
-import founderPhoto from "../assets/profileimage.jpeg";
-import digibridgeLogo from "../assets/DBG-Logo.png";
 import CategoryPromoCard from "./CategoryPromoCard";
 
 /* ─────────────────────────────────────────────────────────────
