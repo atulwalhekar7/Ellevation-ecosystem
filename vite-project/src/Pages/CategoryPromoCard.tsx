@@ -14,30 +14,19 @@ const PROMO = {
   button: "CLAIM YOUR FREE LISTING",
   note: "Stay in the spotlight after the offer ends with one of our paid visibility packages.",
   footer: "One Community. Endless Pathways.",
-  recommended: "Recommended", // top-right capsule ka text
 };
 
 type Props = {
   category: string;                    // category ka naam (chip me dikhega)
   onClaim: (category: string) => void; // click par join form (category preselected)
   showCategory?: boolean;              // true = card ke andar category chip dikhao
-  recommended?: boolean;               // false = top-right capsule hide
 };
 
-export default function CategoryPromoCard({ category, onClaim, showCategory = true, recommended = true }: Props) {
+export default function CategoryPromoCard({ category, onClaim, showCategory = true }: Props) {
   return (
     <article className="cpc" aria-label={`${category} – ${PROMO.subtitle}`}>
       <style>{CPC_CSS}</style>
 
-      {/* Recommendation capsule — top right corner */}
-      {recommended && (
-        <div className="cpc-reco" role="note" aria-label={`${PROMO.recommended} by Ellevation Collective`}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z" />
-          </svg>
-          <span>{PROMO.recommended}</span>
-        </div>
-      )}
 
       <div className="cpc-main">
         <div className="cpc-left">
@@ -68,7 +57,7 @@ export default function CategoryPromoCard({ category, onClaim, showCategory = tr
 }
 
 const CPC_CSS = `
-.cpc{ position:relative; display:flex; flex-direction:column; overflow:hidden; border-radius:22px; background:#35143d; box-shadow:0 14px 40px rgba(75,30,86,.22); font-family:'Montserrat',sans-serif; text-align:left; }
+.cpc{ display:flex; flex-direction:column; overflow:hidden; border-radius:22px; background:#35143d; box-shadow:0 14px 40px rgba(75,30,86,.22); font-family:'Montserrat',sans-serif; text-align:left; }
 .cpc-main{ display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); }
 .cpc-left{ background:#35143d; color:#fff; padding:34px 36px 30px; display:flex; flex-direction:column; align-items:flex-start; }
 .cpc-eyebrow{ font-size:12px; font-weight:700; letter-spacing:.06em; color:#D7B264; margin-bottom:10px; }
@@ -85,26 +74,12 @@ const CPC_CSS = `
 .cpc-photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; display:block; }
 .cpc-footer{ background:#4B2159; color:#D7B264; text-align:center; font-size:15px; font-weight:600; letter-spacing:.02em; padding:13px 16px; }
 
-/* Recommendation capsule (top-right) */
-.cpc-reco{
-  position:absolute; top:16px; right:16px; z-index:3;
-  display:inline-flex; align-items:center; gap:7px;
-  padding:8px 16px 8px 12px; border-radius:100px;
-  background:linear-gradient(135deg,#e6c677 0%,#D7B264 100%);
-  color:#2a163a; font-family:'Montserrat',sans-serif;
-  font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
-  border:1.5px solid rgba(255,255,255,.55);
-  box-shadow:0 6px 18px rgba(0,0,0,.35);
-  backdrop-filter:blur(4px);
-}
-.cpc-reco svg{ flex-shrink:0; }
 
 @media (max-width:760px){
   .cpc-main{ grid-template-columns:1fr; }
   .cpc-photo{ order:-1; min-height:0; aspect-ratio:16/10; }
   .cpc-left{ padding:26px 22px 24px; }
   .cpc-btn{ max-width:none; }
-  .cpc-reco{ top:12px; right:12px; font-size:12px; padding:6px 12px 6px 10px; }
 }
 @media (prefers-reduced-motion:reduce){ .cpc-btn{ transition:none; } .cpc-btn:hover{ transform:none; } }
 `;

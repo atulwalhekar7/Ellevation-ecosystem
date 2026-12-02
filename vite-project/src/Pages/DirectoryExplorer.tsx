@@ -1,6 +1,8 @@
 import { useState, useMemo, useRef } from "react";
 import { submitRegistration } from "../Emailjs/submitRegistration";
 import CategoryPromoCard from "./CategoryPromoCard";
+import founderPhoto from "../assets/profileimage.jpeg";
+import digibridgeLogo from "../assets/DBG-Logo.png";
 
 /* ─────────────────────────────────────────────────────────────
    DATA
@@ -36,25 +38,27 @@ type DirectoryListing = {
   photo: string;
   logo?: string;
   website?: string;
+  recommended?: boolean;
 };
 
 // 👉 Nayi listing add karni ho to yaha ek aur object jod do
 const DIRECTORY_LISTINGS: DirectoryListing[] = [
-  // {
-  //   id: "digibridge",
-  //   name: "DigiBridge",
-  //   owner: "Atul Walhekar",
-  //   role: "Founder",
-  //   categories: ["Marketing & Branding", "Technology & Digital Services"],
-  //   badge: "Technology & Digital Services",
-  //   location: "Australia-Wide (Online)",
-  //   desc: "Helping businesses grow faster with skilled virtual assistants, admin support, IT support, digital marketing and 24x7 call services on flexible contracts.",
-  //   tags: ["Virtual Assistants", "IT Support", "Digital Marketing"],
-  //   availability: "Available for Projects",
-  //   photo: founderPhoto,
-  //   logo: digibridgeLogo,
-  //   website: "https://digibridgeglobal.com.au/",
-  // },
+  {
+    id: "digibridge",
+    name: "DigiBridge",
+    owner: "Atul Walhekar",
+    role: "Founder",
+    categories: ["Marketing & Branding", "Technology & Digital Services"],
+    badge: "Technology & Digital Services",
+    location: "Australia-Wide (Online)",
+    desc: "Helping businesses grow faster with skilled virtual assistants, admin support, IT support, digital marketing and 24x7 call services on flexible contracts.",
+    tags: ["Virtual Assistants", "IT Support", "Digital Marketing"],
+    availability: "Available for Projects",
+    photo: founderPhoto,
+    logo: digibridgeLogo,
+    website: "https://digibridgeglobal.com.au/",
+    recommended: true,
+  },
 ];
 
 type NavFn = (p: any, param?: string) => void;
@@ -65,7 +69,17 @@ type NavFn = (p: any, param?: string) => void;
 function ListingCard({ l, onEnquire }: { l: DirectoryListing; onEnquire: (l: DirectoryListing) => void }) {
   const [logoFailed, setLogoFailed] = useState(false);
   return (
+
     <article className="dx-card">
+  {l.recommended && (
+        <div className="dx-reco" role="note" aria-label="Recommended by Ellevation Collective">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z" />
+          </svg>
+          <span>Recommended</span>
+        </div>
+      )}
+
       <div className="dx-card-photo">
         <img src={l.photo} alt={`${l.owner}, ${l.role} at ${l.name}`} loading="lazy" />
         <span className="dx-photo-badge">✓ Ellevation Member</span>
@@ -108,6 +122,7 @@ function ListingCard({ l, onEnquire }: { l: DirectoryListing; onEnquire: (l: Dir
         </div>
       </div>
     </article>
+    
   );
 }
 
@@ -376,6 +391,19 @@ const DIRECTORY_CSS = `
 }
 .dx-card::before{ content:""; position:absolute; left:26px; right:26px; top:0; height:3px; border-radius:0 0 4px 4px; background:linear-gradient(90deg,#6b2f7a,#D7B264); }
 .dx-card:hover{ transform:translateY(-4px); box-shadow:0 22px 56px rgba(75,30,86,.16); }
+/* Recommended capsule (top-right of listing card) */
+.dx-reco{
+  position:absolute; top:16px; right:16px; z-index:3;
+  display:inline-flex; align-items:center; gap:7px;
+  padding:8px 16px 8px 12px; border-radius:100px;
+  background:linear-gradient(135deg,#e6c677 0%,#D7B264 100%);
+  color:#2a163a; font-family:'Montserrat',sans-serif;
+  font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  border:1.5px solid rgba(255,255,255,.55);
+  box-shadow:0 6px 18px rgba(75,30,86,.28);
+}
+.dx-reco svg{ flex-shrink:0; }
+
 .dx-card-photo{ position:relative; border-radius:20px; overflow:hidden; background:#ede7f5; min-height:320px; }
 .dx-card-photo img{ width:100%; height:100%; object-fit:cover; object-position:center top; display:block; transition:transform .5s ease; }
 .dx-card:hover .dx-card-photo img{ transform:scale(1.04); }
@@ -445,6 +473,7 @@ const DIRECTORY_CSS = `
   .dx-card-main{ padding:0 4px 4px; }
 }
 @media (max-width:560px){
+  .dx-reco{ top:12px; right:12px; font-size:12px; padding:6px 12px 6px 10px; }
   .dx-hero{ padding:44px 18px 40px; }
   .dx-hbtn{ width:100%; }
   .dx-section{ padding:48px 18px 72px; }

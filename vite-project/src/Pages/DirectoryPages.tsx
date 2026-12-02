@@ -12,11 +12,13 @@
      JoinDirectorySection        → pricing+form  (?page=join-directory)
 
    NEEDS (same folder): CategoryPromoCard.tsx
-   NEEDS (src/assets):  directory-offer-photo.jpg   (used inside CategoryPromoCard)
+   NEEDS (src/assets):  DirectoryImg.jpeg (used inside CategoryPromoCard),
+                        profileimage.jpeg, DBG-Logo.png (DigiBridge listing)
 
    PHASE 1 NOTES
-   - Listings below are DEMO DATA (fictional). Replace DEMO_LISTINGS with real
-     approved listings (API/CMS) when the backend exists.
+   - Listings below: DigiBridge is real; the rest are DEMO DATA (fictional).
+     Replace DEMO_LISTINGS with real approved listings (API/CMS) when the
+     backend exists.
    - Enquiries go ONLY to Ellevation Hub admin via EmailJS (never to the
      business). A reference number is generated client-side.
    - EmailJS cannot: store records, track status, export CSV, upload images
@@ -27,6 +29,8 @@ import type { FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { submitDirectoryForm } from "../Emailjs/SubmitCollectiveForms";
 import CategoryPromoCard from "./CategoryPromoCard";
+import founderPhoto from "../assets/profileimage.jpeg";
+import digibridgeLogo from "../assets/DBG-Logo.png";
 
 type NavFn = (p: "membership" | "directory" | "directory-all" | "join-directory" | "connect", param?: string) => void;
 
@@ -78,7 +82,7 @@ const CATEGORY_INFO: Record<string, { icon: string; desc: string }> = {
 
 const clip = (s: string, n = MAX_DESC) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
 
-/* ── Demo data (fictional) ────────────────────────────────────────────── */
+/* ── Listings ─────────────────────────────────────────────────────────── */
 type Listing = {
   id: string;
   business: string;
@@ -93,9 +97,25 @@ type Listing = {
   availability: string[];
   portrait?: string;           // approved image URL
   logo?: string;               // approved image URL
+  recommended?: boolean;       // true = top-right "Recommended" capsule on the card
 };
 
 const DEMO_LISTINGS: Listing[] = [
+  {
+    id: "digibridge",
+    business: "DigiBridge",
+    owner: "Atul Walhekar",
+    role: "Founder",
+    category: "Technology & Digital Services",
+    extraCategories: ["Marketing & Branding"],
+    locations: ["Australia-Wide", "Online"],
+    whatWeDo: "Helping businesses grow faster with skilled virtual assistants, admin support, IT support, digital marketing and 24x7 call services on flexible contracts.",
+    services: ["Virtual Assistants", "IT Support", "Digital Marketing"],
+    availability: ["Projects"],
+    portrait: founderPhoto,
+    logo: digibridgeLogo,
+    recommended: true,
+  },
   { id: "l1", business: "The Brand Studio", owner: "Amara Johnson", role: "Founder", category: "Marketing & Branding", extraCategories: ["Creative Services"], locations: ["Perth Metro", "Australia-Wide", "Online"], whatWeDo: "Helping entrepreneurs build confident brands through strategy, professional imagery and creative design.", contribution: "Helping small businesses strengthen their visibility and attract new customers through strategic branding and marketing.", services: ["Brand Strategy", "Creative Services"], availability: ["Projects"] },
   { id: "l2", business: "Bright Path Tutoring", owner: "Daniel Okafor", role: "Director", category: "Education & Tutoring", locations: ["Perth Metro", "Online"], whatWeDo: "Small-group and one-on-one tutoring that builds confidence in maths, English and study skills.", contribution: "Supporting newly arrived students to catch up and feel at home in the classroom.", services: ["Tutoring", "Study Skills"], availability: ["Workshops"] },
   { id: "l3", business: "Roots & Rise Youth", owner: "Mei Lin Tan", role: "Program Lead", category: "Children’s Programs & Youth Development", locations: ["Perth Metro"], whatWeDo: "Mentoring circles and leadership camps for young people aged 12 to 18.", contribution: "Creating safe spaces where young people find their voice and future pathways.", services: ["Mentoring", "Leadership Camps"], availability: ["Partnerships"] },
@@ -107,6 +127,10 @@ const DEMO_LISTINGS: Listing[] = [
   { id: "l9", business: "Together WA", owner: "Aisha Rahman", role: "Executive Officer", category: "Community Organisations & Non-Profits", locations: ["Perth Metro", "Regional WA"], whatWeDo: "A volunteer-led network connecting families to local services, language support and community events.", contribution: "Making it easier for families to find the help and connection they need.", services: ["Family Support", "Community Networks"], availability: ["Partnerships", "Events"] },
   { id: "l10", business: "Steady Hands Trades", owner: "Tomasz Kowal", role: "Owner", category: "Trades & Home Services", locations: ["Perth Metro"], whatWeDo: "Reliable carpentry, repairs and small renovations for homes and community venues.", services: ["Carpentry", "Repairs"], availability: ["Projects"] },
 ];
+
+/* Real (non-demo) listings. Used on the "View All Listings" page (directory-all),
+   shown inside their category above the promo card. Add new real listings' ids here. */
+const LIVE_LISTINGS: Listing[] = DEMO_LISTINGS.filter(l => ["digibridge"].includes(l.id));
 
 /* ── Shared CSS (scoped under .dc, dark-mode aware) ───────────────────── */
 const DC_CSS = `
@@ -161,7 +185,7 @@ const DC_CSS = `
 .dc-results{ padding:40px 0 64px; scroll-margin-top:calc(var(--nav-height,96px) + 12px); }
 .dc-count{ text-align:center; font-size:16px; margin-bottom:28px; }
 .dc-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
-.dc-card{ display:flex; flex-direction:column; background:var(--dc-card); border:1px solid var(--dc-border); border-radius:22px;
+.dc-card{ position:relative; display:flex; flex-direction:column; background:var(--dc-card); border:1px solid var(--dc-border); border-radius:22px;
   overflow:hidden; box-shadow:var(--dc-shadow); }
 .dc-portrait{ position:relative; aspect-ratio:4/4.4; background:linear-gradient(165deg,#6b2f7a,#2d1740); }
 .dc-portrait img{ width:100%; height:100%; object-fit:cover; object-position:center 20%; display:block; }
@@ -185,6 +209,19 @@ const DC_CSS = `
 .dc-action .dc-btn{ width:100%; }
 .dc-more{ text-align:center; margin-top:36px; }
 .dc-empty{ text-align:center; padding:40px 16px; font-size:18px; }
+
+/* Recommended capsule (top-right of listing card) */
+.dc-reco{
+  position:absolute; top:14px; right:14px; z-index:3;
+  display:inline-flex; align-items:center; gap:7px;
+  padding:7px 14px 7px 11px; border-radius:100px;
+  background:linear-gradient(135deg,#e6c677 0%,#D7B264 100%);
+  color:#2a163a; font-family:'Montserrat',sans-serif;
+  font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  border:1.5px solid rgba(255,255,255,.55);
+  box-shadow:0 6px 18px rgba(0,0,0,.3);
+}
+.dc-reco svg{ flex-shrink:0; }
 
 /* CTA band */
 .dc-cta{ background:var(--dc-grad); color:#fff; text-align:center; padding:72px 0; }
@@ -258,6 +295,17 @@ const DC_CSS = `
 .dc-catsearch{ display:flex; gap:12px; max-width:720px; margin:0 auto; }
 .dc-catsearch .dc-input{ flex:1; min-width:0; }
 .dc-promo-list{ display:flex; flex-direction:column; gap:28px; max-width:980px; margin:0 auto; }
+.dc-promo-block{ display:flex; flex-direction:column; gap:24px; }
+.dc-cat-head{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding-bottom:12px; border-bottom:2px solid rgba(215,178,100,.55); }
+.dc-cat-title{ flex:1; min-width:200px; font-size:clamp(22px,3vw,30px); color:var(--dc-accent); text-align:left; }
+.dc-cat-count{ font-size:14px; font-weight:700; color:#7a5a12; background:rgba(215,178,100,.2); border:1px solid rgba(215,178,100,.5); padding:6px 14px; border-radius:100px; }
+.dc-cat-listings{ display:flex; flex-direction:column; gap:24px; }
+/* Wide (horizontal) listing card: photo left, details right */
+.dc-card.is-wide{ display:grid; grid-template-columns:300px minmax(0,1fr); text-align:left; }
+.dc-card.is-wide .dc-portrait{ aspect-ratio:auto; min-height:340px; height:100%; }
+.dc-card.is-wide .dc-logo{ bottom:16px; }
+.dc-card.is-wide .dc-body{ padding:28px 28px 24px; gap:12px; }
+.dc-card.is-wide .dc-reco{ right:14px; }
 
 @media (max-width:1000px){
   .dc-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -272,6 +320,13 @@ const DC_CSS = `
   .dc-formcard{ padding:28px 20px; }
   .dc-hero-actions .dc-btn, .dc-cta .dc-hero-actions .dc-btn{ width:100%; }
   .dc-catsearch{ flex-direction:column; }
+  .dc-reco{ top:12px; right:12px; font-size:11px; padding:6px 12px 6px 10px; }
+}
+@media (max-width:760px){
+  .dc-card.is-wide{ grid-template-columns:1fr; }
+  .dc-card.is-wide .dc-portrait{ aspect-ratio:4/4.4; min-height:0; height:auto; }
+  .dc-card.is-wide .dc-logo{ bottom:-26px; }
+  .dc-card.is-wide .dc-body{ padding:34px 22px 22px; }
 }
 
 @media (prefers-reduced-motion:reduce){ .dc-btn{ transition:none; } .dc-btn-primary:hover{ transform:none; } }
@@ -466,7 +521,7 @@ function EnquiryModal({ listing, onClose }: { listing: Listing; onClose: () => v
 /* ══════════════════════════════════════════════════════════════════════════
    DIRECTORY CARD
    ══════════════════════════════════════════════════════════════════════════ */
-function DirectoryCard({ l, onEnquire }: { l: Listing; onEnquire: (l: Listing) => void }) {
+function DirectoryCard({ l, onEnquire, wide = false }: { l: Listing; onEnquire: (l: Listing) => void; wide?: boolean }) {
   // Show 1 availability tag (if any) + services for the remaining slots,
   // so availability is visible like in the brief's mock-up.
   const avTag = l.availability.slice(0, 1).map(a => `Available for ${a}`);
@@ -477,7 +532,17 @@ function DirectoryCard({ l, onEnquire }: { l: Listing; onEnquire: (l: Listing) =
   const initials = l.business.split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 
   return (
-    <article className="dc-card" aria-label={l.business}>
+    <article className={`dc-card${wide ? " is-wide" : ""}`} aria-label={l.business}>
+      {/* Recommended capsule — top right corner (only when l.recommended is true) */}
+      {l.recommended && (
+        <div className="dc-reco" role="note" aria-label="Recommended by Ellevation Collective">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z" />
+          </svg>
+          <span>Recommended</span>
+        </div>
+      )}
+
       <div className="dc-portrait">
         {l.portrait ? <img src={l.portrait} alt={`${l.owner}, ${l.role ? l.role + " of " : ""}${l.business}`} loading="lazy" /> : <PersonPlaceholder />}
         <div className="dc-logo">
@@ -1056,21 +1121,31 @@ export function JoinDirectorySection({ nav }: { nav: NavFn }) {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   PAGE 1 (category version) — Hero → Search → Promo card per category → Join CTA
-   Har card ka button → Join form (category preselected)
-   Niche "View All Listings" → naya route (directory-all)
+   PAGE 1 (category version)  — route: directory-all ("View All Listings")
+   Hero → Search → per category: listing cards (agar hain) + promo card → Join CTA
+   Har promo card ka button → Join form (category preselected)
    ══════════════════════════════════════════════════════════════════════════ */
-export function DirectoryCategoriesSection({ nav }: { nav: NavFn }) {
+export function DirectoryCategoriesSection({ nav, listings = LIVE_LISTINGS }: { nav: NavFn; listings?: Listing[] }) {
   const [query, setQuery] = useState("");
+  const [enquiring, setEnquiring] = useState<Listing | null>(null);
   const resultsRef = useRef<HTMLElement>(null);
 
-  const filtered = useMemo(() => {
+  // Har category ke liye: uske listings + kya wo search se match karti hai
+  const sections = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return CATEGORIES;
-    return CATEGORIES.filter(c =>
-      c.toLowerCase().includes(q) || (CATEGORY_INFO[c]?.desc ?? "").toLowerCase().includes(q)
-    );
-  }, [query]);
+    return CATEGORIES
+      .map(c => {
+        const inCat = listings.filter(l => l.category === c || l.extraCategories?.includes(c));
+        const catMatches = !q || c.toLowerCase().includes(q) || (CATEGORY_INFO[c]?.desc ?? "").toLowerCase().includes(q);
+        const items = catMatches
+          ? inCat
+          : inCat.filter(l =>
+              [l.business, l.owner, l.whatWeDo, ...l.services].join(" ").toLowerCase().includes(q)
+            );
+        return { cat: c, items, visible: catMatches || items.length > 0 };
+      })
+      .filter(s => s.visible);
+  }, [query, listings]);
 
   return (
     <div className="dc">
@@ -1110,30 +1185,42 @@ export function DirectoryCategoriesSection({ nav }: { nav: NavFn }) {
         </div>
       </section>
 
-      {/* 3 ── PROMO CARD FOR EVERY CATEGORY */}
+      {/* 3 ── LISTINGS + PROMO CARD FOR EVERY CATEGORY */}
       <section className="dc-results" ref={resultsRef} aria-label="Directory categories">
         <div className="dc-wrap">
-          {filtered.length === 0 ? (
+          {sections.length === 0 ? (
             <div className="dc-empty">
               <p>No categories match your search. Try a different word or clear the search.</p>
             </div>
           ) : (
             <div className="dc-promo-list">
-              {filtered.map(c => (
-                <CategoryPromoCard
-                  key={c}
-                  category={c}
-                  onClaim={cat => nav("join-directory", cat)}
-                />
+              {sections.map(({ cat, items }) => (
+                <div key={cat} className="dc-promo-block">
+                  {items.length > 0 && (
+                    <>
+                      <div className="dc-cat-head">
+                        <h3 className="dc-cat-title">{cat}</h3>
+                        <span className="dc-cat-count">{items.length} listing{items.length > 1 ? "s" : ""}</span>
+                      </div>
+                      <div className="dc-cat-listings">
+                        {items.map(l => <DirectoryCard key={l.id} l={l} onEnquire={setEnquiring} wide />)}
+                      </div>
+                    </>
+                  )}
+                  <CategoryPromoCard
+                    category={cat}
+                    onClaim={c => nav("join-directory", c)}
+                  />
+                </div>
               ))}
             </div>
           )}
 
-        <div className="dc-more">
-  <button type="button" className="dc-btn dc-btn-ghost" onClick={() => nav("directory")}>
-    ← Back to Directory
-  </button>
-</div>
+          <div className="dc-more">
+            <button type="button" className="dc-btn dc-btn-ghost" onClick={() => nav("directory")}>
+              ← Back to Directory
+            </button>
+          </div>
         </div>
       </section>
 
@@ -1148,6 +1235,8 @@ export function DirectoryCategoriesSection({ nav }: { nav: NavFn }) {
           </div>
         </div>
       </section>
+
+      {enquiring && <EnquiryModal listing={enquiring} onClose={() => setEnquiring(null)} />}
     </div>
   );
 }
