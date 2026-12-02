@@ -37,7 +37,6 @@ type DirectoryListing = {
   availability?: string;
   photo: string;
   logo?: string;
-  website?: string;
   recommended?: boolean;
 };
 
@@ -56,7 +55,6 @@ const DIRECTORY_LISTINGS: DirectoryListing[] = [
     availability: "Available for Projects",
     photo: founderPhoto,
     logo: digibridgeLogo,
-    website: "https://digibridgeglobal.com.au/",
     recommended: true,
   },
 ];
@@ -112,14 +110,7 @@ function ListingCard({ l, onEnquire }: { l: DirectoryListing; onEnquire: (l: Dir
           {l.availability && <span className="dx-tag dx-tag-avail">{l.availability}</span>}
         </div>
 
-        <div className="dx-card-actions">
-          <button type="button" className="dx-enquire" onClick={() => onEnquire(l)}>
-            Send an Enquiry <span aria-hidden="true">→</span>
-          </button>
-          {l.website && (
-            <a className="dx-visit" href={l.website} target="_blank" rel="noreferrer">Visit Website ↗</a>
-          )}
-        </div>
+      
       </div>
     </article>
     
@@ -166,13 +157,11 @@ function EnquiryModal({ listing, onClose }: { listing: DirectoryListing; onClose
           <div style={{ textAlign: "center", padding: "16px 4px" }}>
             <div className="dx-modal-done">✓</div>
             <h3 className="dx-modal-title">Enquiry Sent</h3>
-            <p className="dx-modal-sub">Thanks! {listing.name} will get back to you shortly.</p>
-          </div>
+<p className="dx-modal-sub">Thanks! Your enquiry has been received. The Ellevation Hub team will be in touch to help connect you with {listing.name}.</p>          </div>
         ) : (
           <>
             <h3 className="dx-modal-title">Enquire with {listing.name}</h3>
-            <p className="dx-modal-sub">Share a few details and we’ll pass your enquiry on.</p>
-            <form onSubmit={submit} className="dx-form">
+<p className="dx-modal-sub">Share a few details and the Ellevation Hub team will help connect you.</p>            <form onSubmit={submit} className="dx-form">
               <input className="dx-input" required placeholder="Full Name" value={name} onChange={e => setName(e.target.value)} />
               <input className="dx-input" required type="email" placeholder="Email Address" value={email} onChange={e => setEmail(e.target.value)} />
               <input className="dx-input" type="tel" placeholder="Phone Number (optional)" value={phone} onChange={e => setPhone(e.target.value)} />
@@ -324,7 +313,6 @@ export default function DirectoryExplorer({ nav }: { nav: NavFn }) {
         {enquiring && <EnquiryModal listing={enquiring} onClose={() => setEnquiring(null)} />}          
         
 
-        {enquiring && <EnquiryModal listing={enquiring} onClose={() => setEnquiring(null)} />}
       </section>
     </>
   );

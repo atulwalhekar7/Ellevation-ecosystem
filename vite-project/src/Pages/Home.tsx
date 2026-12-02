@@ -4,6 +4,7 @@ import EllevationNavbar from '../Components/Navbar';
 import Ellevationpaths from '../Components/Ellevationpaths';
 import CommunityVoice from "../Components/CommunityVoice";
 import FinalInvitationSection from '../Components/Finalinvitationsection';
+import EcosystemPromoSection from "../Components/EcosystemPromoSection";
 
 export default function Home() {
   useEffect(() => {
@@ -35,6 +36,7 @@ export default function Home() {
       <Ellevationpaths />
       <CommunityVoice />
       <FinalInvitationSection />
+      <EcosystemPromoSection />
     </>
   );
 }
