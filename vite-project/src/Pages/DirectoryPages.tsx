@@ -7,16 +7,12 @@
    (adjust the import path of submitRegistration if your folders differ).
 
    Exports:
-     DirectorySection      → public page   (?page=directory)
-     JoinDirectorySection  → pricing+form  (?page=join-directory)
+     DirectorySection            → listings page (?page=directory)
+     DirectoryCategoriesSection  → category cards page (promo card per category)
+     JoinDirectorySection        → pricing+form  (?page=join-directory)
 
-   CHANGES IN THIS VERSION
-   1. Grow entitlement now reads "Standard listing included" (matches Membership page).
-   2. Join form: location is now multi-select chips (up to 3) instead of one dropdown.
-   3. Card tags: 1 service + 1 availability tag so availability is actually visible.
-   4. Package dropdown no longer auto-scrolls; only the pricing-card buttons do.
-   5. Join form scrolls to the success message after submit.
-   6. Enquiry modal has a proper keyboard focus trap.
+   NEEDS (same folder): CategoryPromoCard.tsx
+   NEEDS (src/assets):  directory-offer-photo.jpg   (used inside CategoryPromoCard)
 
    PHASE 1 NOTES
    - Listings below are DEMO DATA (fictional). Replace DEMO_LISTINGS with real
@@ -30,7 +26,9 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import type { FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { submitDirectoryForm } from "../Emailjs/SubmitCollectiveForms";
-type NavFn = (p: "membership" | "directory" | "join-directory" | "connect", param?: string) => void;
+import CategoryPromoCard from "./CategoryPromoCard";
+
+type NavFn = (p: "membership" | "directory" | "directory-all" | "join-directory" | "connect", param?: string) => void;
 
 /* ── Constants from the brief ─────────────────────────────────────────── */
 const CATEGORIES = [
@@ -59,7 +57,8 @@ const MAX_LOCATIONS = 3;
 const PAGE_SIZE = 6;
 const MAX_DESC = 150;
 
-/* Short info shown on each category card (draft copy, client se approve karwana) */
+/* Short info per category — used only for the category search on the categories page
+   (draft copy, client se approve karwana) */
 const CATEGORY_INFO: Record<string, { icon: string; desc: string }> = {
   "Business & Strategy": { icon: "◈", desc: "Business advisors, strategists and consultants helping organisations plan and grow." },
   "Marketing & Branding": { icon: "✦", desc: "Branding, marketing and communications support to help you be seen and remembered." },
@@ -255,6 +254,11 @@ const DC_CSS = `
 .dc-summary{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; padding:14px 18px; border-radius:16px;
   background:var(--dc-soft); border:1px solid var(--dc-border); margin:16px 0 20px; font-size:16px; }
 
+/* Categories page: category search + promo card list */
+.dc-catsearch{ display:flex; gap:12px; max-width:720px; margin:0 auto; }
+.dc-catsearch .dc-input{ flex:1; min-width:0; }
+.dc-promo-list{ display:flex; flex-direction:column; gap:28px; max-width:980px; margin:0 auto; }
+
 @media (max-width:1000px){
   .dc-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
   .dc-plans{ grid-template-columns:1fr; max-width:520px; margin:0 auto; }
@@ -267,17 +271,8 @@ const DC_CSS = `
   .dc-row{ grid-template-columns:1fr; }
   .dc-formcard{ padding:28px 20px; }
   .dc-hero-actions .dc-btn, .dc-cta .dc-hero-actions .dc-btn{ width:100%; }
+  .dc-catsearch{ flex-direction:column; }
 }
-
-/* Category cards */
-.dc-catsearch{ display:flex; gap:12px; max-width:720px; margin:0 auto; }
-.dc-catsearch .dc-input{ flex:1; min-width:0; }
-.dc-catcard{ display:flex; flex-direction:column; background:var(--dc-card); border:1px solid var(--dc-border); border-radius:22px; padding:28px 24px; box-shadow:var(--dc-shadow); }
-.dc-caticon{ width:52px; height:52px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:#fff; background:linear-gradient(135deg,#6b2f7a 0%,#4B1E56 100%); margin-bottom:16px; }
-.dc-catname{ font-size:22px; line-height:1.25; margin-bottom:10px; }
-.dc-catdesc{ font-size:16px; line-height:1.6; color:var(--dc-text); margin-bottom:22px; flex:1; }
-.dc-catcard .dc-btn{ width:100%; }
-@media (max-width:640px){ .dc-catsearch{ flex-direction:column; } }
 
 @media (prefers-reduced-motion:reduce){ .dc-btn{ transition:none; } .dc-btn-primary:hover{ transform:none; } }
 `;
@@ -721,7 +716,8 @@ export function JoinDirectorySection({ nav }: { nav: NavFn }) {
     );
     return () => clearTimeout(t);
   }, [validCategory]);
-    const [extraCats, setExtraCats] = useState<string[]>([]);
+
+  const [extraCats, setExtraCats] = useState<string[]>([]);
   const [locations, setLocations] = useState<string[]>([]);
   const [description, setDescription] = useState("");
   const [contribution, setContribution] = useState("");
@@ -787,7 +783,7 @@ export function JoinDirectorySection({ nav }: { nav: NavFn }) {
       // TODO(backend): upload portrait/logo to storage, create the listing as "Pending review",
       // and take payment for paid packages (Stripe etc.) BEFORE submitting for review.
       // EmailJS cannot carry the image files, so only file names are sent for now.
-         await submitDirectoryForm({
+      await submitDirectoryForm({
         brand: "hub",
         formTitle: "Directory Listing Application",
         itemLabel: "Package",
@@ -1059,10 +1055,10 @@ export function JoinDirectorySection({ nav }: { nav: NavFn }) {
   );
 }
 
-
 /* ══════════════════════════════════════════════════════════════════════════
-   PAGE 1 (category version) — Hero → Search → Category cards → Join CTA
-   Har card ke niche "Join this category" button → Join form (category preselected)
+   PAGE 1 (category version) — Hero → Search → Promo card per category → Join CTA
+   Har card ka button → Join form (category preselected)
+   Niche "View All Listings" → naya route (directory-all)
    ══════════════════════════════════════════════════════════════════════════ */
 export function DirectoryCategoriesSection({ nav }: { nav: NavFn }) {
   const [query, setQuery] = useState("");
@@ -1114,7 +1110,7 @@ export function DirectoryCategoriesSection({ nav }: { nav: NavFn }) {
         </div>
       </section>
 
-      {/* 3 ── CATEGORY CARDS */}
+      {/* 3 ── PROMO CARD FOR EVERY CATEGORY */}
       <section className="dc-results" ref={resultsRef} aria-label="Directory categories">
         <div className="dc-wrap">
           {filtered.length === 0 ? (
@@ -1122,19 +1118,22 @@ export function DirectoryCategoriesSection({ nav }: { nav: NavFn }) {
               <p>No categories match your search. Try a different word or clear the search.</p>
             </div>
           ) : (
-            <div className="dc-grid">
+            <div className="dc-promo-list">
               {filtered.map(c => (
-                <article key={c} className="dc-catcard">
-                  <div className="dc-caticon" aria-hidden="true">{CATEGORY_INFO[c]?.icon ?? "◈"}</div>
-                  <h3 className="dc-catname">{c}</h3>
-                  <p className="dc-catdesc">{CATEGORY_INFO[c]?.desc}</p>
-                  <button type="button" className="dc-btn dc-btn-primary" onClick={() => nav("join-directory", c)}>
-                    Join this category →
-                  </button>
-                </article>
+                <CategoryPromoCard
+                  key={c}
+                  category={c}
+                  onClaim={cat => nav("join-directory", cat)}
+                />
               ))}
             </div>
           )}
+
+        <div className="dc-more">
+  <button type="button" className="dc-btn dc-btn-ghost" onClick={() => nav("directory")}>
+    ← Back to Directory
+  </button>
+</div>
         </div>
       </section>
 

@@ -6,8 +6,8 @@ import hubLogoLight from "../assets/hub-logo.png";
 import hubLogoDark from "../assets/Ellevation-darkmode-logo.png";
 import { submitRegistration } from "../Emailjs/submitRegistration";
 import { submitMembership, submitConnect } from "../Emailjs/Submithubform";
-import { JoinDirectorySection } from "./DirectoryPages";
 import DirectoryExplorer from "./DirectoryExplorer";
+import { DirectoryCategoriesSection, JoinDirectorySection } from "./DirectoryPages";
 import { EVENTS, EVENT_CATEGORIES, EVENT_CTA } from "./EventsData";
 import type { EventItem, EventCategory } from "./EventsData";
 import EventInterestModal from "./EventInterestModal";
@@ -43,7 +43,7 @@ function fade(inView: boolean, delay = 0): CSSProperties {
 }
 
 // ─── Types ───────────────────────────────────────────────────────────────────
-type Page = "home" | "about" | "membership" | "directory" | "join-directory" | "programs" | "opportunities" | "events" | "impact" | "connect" | "register";
+type Page = "home" | "about" | "membership" | "directory" | "directory-all" | "join-directory" | "programs" | "opportunities" | "events" | "impact" | "connect" | "register";
 // `nav` accepts an optional param (used to pre-select a program on the Register page)
 type NavFn = (p: Page, param?: string) => void;
 type HubTier = "BELONG" | "GROW" | "INFLUENCE" | "PARTNER" | "LEGACY";
@@ -87,6 +87,10 @@ const PAGE_META: Record<Page, { title: string; description: string }> = {
   title: "Join the Directory | Ellevation Hub",
   description:
     "Choose a listing option and showcase what you do in the Ellevation Collective. Free and paid packages available.",
+},
+  "directory-all": {
+  title: "The Ellevation Collective | All Listings | Ellevation Hub",
+  description: "Browse all businesses, professionals, services and community organisations in the Ellevation Collective directory.",
 },
  programs: {
   title: "Our Programs | Ellevation Hub",
@@ -4044,6 +4048,7 @@ export default function EllevationHub() {
         {page === "about"         && <AboutSection nav={nav} />}
         {page === "membership"    && <MembershipSection />}
 {page === "directory" && <DirectoryExplorer nav={nav} />}
+{page === "directory-all" && <DirectoryCategoriesSection nav={nav} />}
 {page === "join-directory" && <JoinDirectorySection nav={nav} />}
         {page === "programs"      && <ProgramsSection nav={nav} />}
         {page === "opportunities" && <OpportunitiesSection nav={nav} />}

@@ -2,6 +2,7 @@ import { useState, useMemo, useRef } from "react";
 import { submitRegistration } from "../Emailjs/submitRegistration";
 import founderPhoto from "../assets/profileimage.jpeg";
 import digibridgeLogo from "../assets/DBG-Logo.png";
+import CategoryPromoCard from "./CategoryPromoCard";
 
 /* ─────────────────────────────────────────────────────────────
    DATA
@@ -20,6 +21,7 @@ export const DIRECTORY_CATEGORY_LIST = [
   "Technology & Digital Services",
   "Finance & Administration",
   "Trades & Home Services",
+  "Community Organisations & Non-Profits",
 ] as const;
 
 type DirectoryListing = {
@@ -40,21 +42,21 @@ type DirectoryListing = {
 
 // 👉 Nayi listing add karni ho to yaha ek aur object jod do
 const DIRECTORY_LISTINGS: DirectoryListing[] = [
-  {
-    id: "digibridge",
-    name: "DigiBridge",
-    owner: "Atul Walhekar",
-    role: "Founder",
-    categories: ["Marketing & Branding", "Technology & Digital Services"],
-    badge: "Technology & Digital Services",
-    location: "Australia-Wide (Online)",
-    desc: "Helping businesses grow faster with skilled virtual assistants, admin support, IT support, digital marketing and 24x7 call services on flexible contracts.",
-    tags: ["Virtual Assistants", "IT Support", "Digital Marketing"],
-    availability: "Available for Projects",
-    photo: founderPhoto,
-    logo: digibridgeLogo,
-    website: "https://digibridgeglobal.com.au/",
-  },
+  // {
+  //   id: "digibridge",
+  //   name: "DigiBridge",
+  //   owner: "Atul Walhekar",
+  //   role: "Founder",
+  //   categories: ["Marketing & Branding", "Technology & Digital Services"],
+  //   badge: "Technology & Digital Services",
+  //   location: "Australia-Wide (Online)",
+  //   desc: "Helping businesses grow faster with skilled virtual assistants, admin support, IT support, digital marketing and 24x7 call services on flexible contracts.",
+  //   tags: ["Virtual Assistants", "IT Support", "Digital Marketing"],
+  //   availability: "Available for Projects",
+  //   photo: founderPhoto,
+  //   logo: digibridgeLogo,
+  //   website: "https://digibridgeglobal.com.au/",
+  // },
 ];
 
 type NavFn = (p: any, param?: string) => void;
@@ -174,7 +176,8 @@ function EnquiryModal({ listing, onClose }: { listing: DirectoryListing; onClose
 }
 
 /* ─────────────────────────────────────────────────────────────
-   MAIN SECTION
+   MAIN SECTION  (route: directory-all → "View All Listings")
+   Har category ke niche wahi promo card dikhta hai.
    ───────────────────────────────────────────────────────────── */
 export default function DirectoryExplorer({ nav }: { nav: NavFn }) {
   const [query, setQuery] = useState("");
@@ -186,7 +189,7 @@ export default function DirectoryExplorer({ nav }: { nav: NavFn }) {
 
   // Kaunsi categories dikhani hain + unme kaunse listings
   const sections = useMemo(() => {
-    const cats = category === "all" ? [...DIRECTORY_CATEGORY_LIST] : [category];
+    const cats: string[] = category === "all" ? [...DIRECTORY_CATEGORY_LIST] : [category];
     return cats
       .map(cat => {
         const inCat = DIRECTORY_LISTINGS.filter(l => l.categories.includes(cat));
@@ -280,24 +283,33 @@ export default function DirectoryExplorer({ nav }: { nav: NavFn }) {
                 </span>
               </div>
 
-              {items.length > 0 ? (
+              {/* Listings (agar hain) */}
+              {items.length > 0 && (
                 <div className="dx-list">
                   {items.map(l => <ListingCard key={l.id} l={l} onEnquire={setEnquiring} />)}
                 </div>
-              ) : (
-                <div className="dx-empty-cat">
-                  <p className="dx-empty-msg">
-                    No one has listed in <strong>{cat}</strong> yet.
-                    Be the first to showcase your business or service here.
-                  </p>
-                  <button type="button" className="dx-join" onClick={() => nav("join-directory", cat)}>
-                    JOIN THIS CATEGORY →
-                  </button>
-                </div>
               )}
+
+              {/* Same promo card for EVERY category (listings ho ya na ho) */}
+              <div style={{ marginTop: items.length > 0 ? 24 : 0 }}>
+                <CategoryPromoCard
+                  category={cat}
+                  showCategory={false}
+                  onClaim={c => nav("join-directory", c)}
+                />
+              </div>
             </div>
           ))}
+
+          <div style={{ textAlign: "center", marginTop: 8 }}>
+            <button type="button" className="dx-join" onClick={() => nav("directory-all")}>
+              VIEW ALL LISTINGS →
+            </button>
+          </div>
         </div>
+
+        {enquiring && <EnquiryModal listing={enquiring} onClose={() => setEnquiring(null)} />}          
+        
 
         {enquiring && <EnquiryModal listing={enquiring} onClose={() => setEnquiring(null)} />}
       </section>
@@ -373,7 +385,8 @@ const DIRECTORY_CSS = `
 .dx-card-main{ display:flex; flex-direction:column; gap:14px; min-width:0; padding:10px 8px 6px 0; text-align:left; }
 .dx-card-head{ display:flex; gap:16px; align-items:center; }
 .dx-logo{ flex-shrink:0; height:130px; width:auto; display:flex; align-items:center; }
-.dx-logo img{ height:100%; width:auto; max-width:240px; object-fit:contain; display:block; }.dx-logo span{ font-family:'Astrid Regular',serif; font-size:1.6rem; font-weight:700; color:#4B1E56; }
+.dx-logo img{ height:100%; width:auto; max-width:240px; object-fit:contain; display:block; }
+.dx-logo span{ font-family:'Astrid Regular',serif; font-size:1.6rem; font-weight:700; color:#4B1E56; }
 .dx-card-name{ font-family:'Astrid Regular',serif; font-size:clamp(26px,3vw,34px); color:#1a0a2e; line-height:1.1; }
 .dx-card-owner{ font-size:17px; color:#662369; margin-top:6px; }
 .dx-dot{ color:#D7B264; margin:0 2px; }
@@ -398,7 +411,7 @@ const DIRECTORY_CSS = `
 .dx-visit{ font-size:15px; font-weight:600; color:#662369; text-decoration:none; }
 .dx-visit:hover{ text-decoration:underline; text-underline-offset:4px; text-decoration-color:#D7B264; }
 
-/* Empty category */
+/* "No matches" box (search ka koi result na ho) */
 .dx-empty-cat{
   position:relative; text-align:center; padding:40px 28px 36px; border-radius:22px;
   background:linear-gradient(180deg,#ffffff 0%,#faf6fd 100%);

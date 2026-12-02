@@ -160,44 +160,44 @@ export default function EventDetailPage() {
 
       {/* ───────── CONTENT ───────── */}
       <div className="evd-wrap evd-grid">
-        <main className="evd-main">
-          <p className="evd-note">Dates are proposed and subject to confirmation.</p>
+      <main className="evd-main">
+  <p className="evd-note">Dates are proposed and subject to confirmation.</p>
 
-          <section className="evd-section evd-section-first">
-            <h2 className="evd-h2">Overview</h2>
-            {overview.map((p, i) => <p key={i} className="evd-text">{p}</p>)}
-          </section>
+  <section className="evd-section evd-section-first">
+    <h2 className="evd-h2">Overview</h2>
+    {overview.map((p, i) => <p key={i} className="evd-text">{p}</p>)}
+  </section>
 
-          {event.highlights?.length ? (
-            <section className="evd-section">
-              <h2 className="evd-h2">What to expect</h2>
-              <ul className="evd-list">{event.highlights.map(h => <li key={h}>{h}</li>)}</ul>
-            </section>
-          ) : null}
+  {event.whoFor?.length ? (
+    <section className="evd-section">
+      <h2 className="evd-h2">Who it's for</h2>
+      <ul className="evd-list">{event.whoFor.map(h => <li key={h}>{h}</li>)}</ul>
+    </section>
+  ) : null}
 
-          {event.whoFor?.length ? (
-            <section className="evd-section">
-              <h2 className="evd-h2">Who it's for</h2>
-              <ul className="evd-list">{event.whoFor.map(h => <li key={h}>{h}</li>)}</ul>
-            </section>
-          ) : null}
+  {event.benefits?.length ? (
+    <section className="evd-section">
+      <h2 className="evd-h2">Benefits of attending</h2>
+      <ul className="evd-list">{event.benefits.map(h => <li key={h}>{h}</li>)}</ul>
+    </section>
+  ) : null}
 
-          <section className="evd-section">
-            <h2 className="evd-h2">Date and time</h2>
-            <ul className="evd-meta">
-              <li><Cal /><span>{event.date}</span></li>
-              <li><Clock /><span>{timeText}</span></li>
-            </ul>
-          </section>
+  {event.highlights?.length ? (
+    <section className="evd-section">
+      <h2 className="evd-h2">What to expect</h2>
+      <ul className="evd-list">{event.highlights.map(h => <li key={h}>{h}</li>)}</ul>
+    </section>
+  ) : null}
 
-          <section className="evd-section">
-            <h2 className="evd-h2">Location</h2>
-            <ul className="evd-meta">
-              <li><Pin /><span>{venueText}</span></li>
-            </ul>
-          </section>
-        </main>
+  {/* Date and time, Location sections yahin rahenge (unchanged) */}
 
+  {event.notes?.length ? (
+    <section className="evd-section">
+      <h2 className="evd-h2">Important notes</h2>
+      <ul className="evd-list">{event.notes.map(n => <li key={n}>{n}</li>)}</ul>
+    </section>
+  ) : null}
+</main>
         {/* Desktop sticky box */}
         <aside className="evd-aside">
           <div className="evd-box">

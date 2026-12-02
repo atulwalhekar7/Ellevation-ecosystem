@@ -3,14 +3,7 @@ import { submitRegistration } from "../Emailjs/submitRegistration";
 import type { EventItem } from "./EventsData";
 
 
-/* ─────────────────────────────────────────────────────────────────────────
-   Reusable "Register Your Interest" form (popup) — one form for ALL events.
-   Frontend-only: submissions go through the existing EmailJS helper.
-   Usage:  <EventInterestModal event={clickedEvent} events={EVENTS} onClose={...} />
 
-   Responsive: centred dialog on desktop/tablet, full-width bottom sheet on
-   phones, with a sticky submit bar so the button is always reachable.
-   ───────────────────────────────────────────────────────────────────────── */
 
 const CONSENT_VERSION = "event-interest-v1 (2027)";
 
