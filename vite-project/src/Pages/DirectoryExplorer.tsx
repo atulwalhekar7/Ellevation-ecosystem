@@ -105,12 +105,16 @@ function ListingCard({ l, onEnquire }: { l: DirectoryListing; onEnquire: (l: Dir
 
         <p className="dx-desc">{l.desc}</p>
 
-        <div className="dx-tags">
+               <div className="dx-tags">
           {l.tags.map(t => <span key={t} className="dx-tag">{t}</span>)}
           {l.availability && <span className="dx-tag dx-tag-avail">{l.availability}</span>}
         </div>
 
-      
+        <div className="dx-card-actions">
+          <button type="button" className="dx-enquire" onClick={() => onEnquire(l)}>
+            Send an Enquiry <span aria-hidden="true">→</span>
+          </button>
+        </div>
       </div>
     </article>
     

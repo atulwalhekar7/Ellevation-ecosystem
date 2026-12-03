@@ -1131,21 +1131,21 @@ export function DirectoryCategoriesSection({ nav, listings = LIVE_LISTINGS }: { 
   const resultsRef = useRef<HTMLElement>(null);
 
   // Har category ke liye: uske listings + kya wo search se match karti hai
-  const sections = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return CATEGORIES
-      .map(c => {
-        const inCat = listings.filter(l => l.category === c || l.extraCategories?.includes(c));
-        const catMatches = !q || c.toLowerCase().includes(q) || (CATEGORY_INFO[c]?.desc ?? "").toLowerCase().includes(q);
-        const items = catMatches
-          ? inCat
-          : inCat.filter(l =>
-              [l.business, l.owner, l.whatWeDo, ...l.services].join(" ").toLowerCase().includes(q)
-            );
-        return { cat: c, items, visible: catMatches || items.length > 0 };
-      })
-      .filter(s => s.visible);
-  }, [query, listings]);
+ const sections = useMemo(() => {
+  const q = query.trim().toLowerCase();
+  return CATEGORIES
+    .map(c => {
+      const inCat = listings.filter(l => l.category === c || l.extraCategories?.includes(c));
+      const catMatches = !q || c.toLowerCase().includes(q) || (CATEGORY_INFO[c]?.desc ?? "").toLowerCase().includes(q);
+      const items = catMatches
+        ? inCat
+        : inCat.filter(l =>
+            [l.business, l.owner, l.whatWeDo, ...l.services].join(" ").toLowerCase().includes(q)
+          );
+      return { cat: c, items };
+    })
+    .filter(s => s.items.length > 0); // sirf wahi category jisme listing hai
+}, [query, listings]);
 
   return (
     <div className="dc">
@@ -1185,44 +1185,51 @@ export function DirectoryCategoriesSection({ nav, listings = LIVE_LISTINGS }: { 
         </div>
       </section>
 
-      {/* 3 ── LISTINGS + PROMO CARD FOR EVERY CATEGORY */}
-      <section className="dc-results" ref={resultsRef} aria-label="Directory categories">
-        <div className="dc-wrap">
-          {sections.length === 0 ? (
-            <div className="dc-empty">
-              <p>No categories match your search. Try a different word or clear the search.</p>
-            </div>
-          ) : (
-            <div className="dc-promo-list">
-              {sections.map(({ cat, items }) => (
-                <div key={cat} className="dc-promo-block">
-                  {items.length > 0 && (
-                    <>
-                      <div className="dc-cat-head">
-                        <h3 className="dc-cat-title">{cat}</h3>
-                        <span className="dc-cat-count">{items.length} listing{items.length > 1 ? "s" : ""}</span>
-                      </div>
-                      <div className="dc-cat-listings">
-                        {items.map(l => <DirectoryCard key={l.id} l={l} onEnquire={setEnquiring} wide />)}
-                      </div>
-                    </>
-                  )}
-                  <CategoryPromoCard
-                    category={cat}
-                    onClaim={c => nav("join-directory", c)}
-                  />
-                </div>
-              ))}
-            </div>
-          )}
+     {/* 3 ── LISTINGS (sirf jo bane hain) + LAST MEIN EK PROMO CARD */}
+<section className="dc-results" ref={resultsRef} aria-label="Directory listings">
+  <div className="dc-wrap">
+    <div className="dc-promo-list">
+      {sections.length === 0 && (
+        <div className="dc-empty">
+          <p>
+            {query
+              ? "No listings match your search. Try a different word or clear the search."
+              : "No listings yet. Be the first to join the directory!"}
+          </p>
+        </div>
+      )}
 
-          <div className="dc-more">
-            <button type="button" className="dc-btn dc-btn-ghost" onClick={() => nav("directory")}>
-              ← Back to Directory
-            </button>
+      {sections.map(({ cat, items }) => (
+        <div key={cat} className="dc-promo-block">
+          <div className="dc-cat-head">
+            <h3 className="dc-cat-title">{cat}</h3>
+            <span className="dc-cat-count">
+              {items.length} listing{items.length > 1 ? "s" : ""}
+            </span>
+          </div>
+          <div className="dc-cat-listings">
+            {items.map(l => (
+              <DirectoryCard key={l.id} l={l} onEnquire={setEnquiring} wide />
+            ))}
           </div>
         </div>
-      </section>
+      ))}
+
+      {/* Sirf ek promo card, sabse last mein */}
+      <CategoryPromoCard
+        category="The Ellevation Collective"
+        showCategory={false}
+        onClaim={() => nav("join-directory")}
+      />
+    </div>
+
+    <div className="dc-more">
+      <button type="button" className="dc-btn dc-btn-ghost" onClick={() => nav("directory")}>
+        ← Back to Directory
+      </button>
+    </div>
+  </div>
+</section>
 
       {/* 4 ── JOIN CTA */}
       <section className="dc-cta" aria-labelledby="dc-cta-title">
