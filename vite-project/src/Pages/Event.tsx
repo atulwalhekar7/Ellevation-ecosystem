@@ -8,10 +8,28 @@ import {
   type EventItem,
 } from "./EventsData";
 
-/* ── ONE image for ALL event cards ──────────────────────────────────────
-   Later: put your approved 16:9 event image in src/assets and change ONLY
-   this import line (path + file name). Do not use the full promotional flyer. */
-import EVENT_IMAGE from "../../src/assets/Ms Ellevation/_74A8938.jpg";
+/* ── Event images (chosen by brand) ─────────────────────────────────────
+   Ms Ellevation            = existing image (unchanged)
+   Ellevation Hub           = new image
+   Mix (Hub + Ms Ellevation) = another new image
+   Change ONLY the paths / file names below to match your real assets.
+   Use 16:9 images (e.g. 1280x720). Do not use the full promotional flyer. */
+import MS_ELLEVATION_IMAGE from "../../src/assets/Ms Ellevation/_74A8938.jpg";
+import HUB_IMAGE from "../../src/assets/EventImg/Young Ellevation Celebration.png";
+import MIX_IMAGE from "../../src/assets/EventImg/Ellevation Networking Event.png";
+
+/* Picks the image from the event's `brand` text.
+   Assumes brand contains "Ms Ellevation" and/or "Hub" - adjust the strings
+   below if your EventsData uses different wording. */
+const getEventImage = (e: EventItem): string => {
+  const brand = (e.brand ?? "").toLowerCase();
+  const hasHub = brand.includes("hub");
+  const hasMs = brand.includes("ms ellevation") || brand.includes("ms. ellevation");
+
+  if (hasHub && hasMs) return MIX_IMAGE; // Hub + Ms Ellevation (check first)
+  if (hasHub) return HUB_IMAGE;          // Ellevation Hub only
+  return MS_ELLEVATION_IMAGE;            // Ms Ellevation (default)
+};
 
 /* Individual event page link (page to be built). Uses the event id as the slug. */
 const eventHref = (e: EventItem) => `/events/${e.id}`;
@@ -48,7 +66,7 @@ function HubEventCard({ e, onRegister }: { e: EventItem; onRegister: (e: EventIt
           <span className="hub-events-img-fallback" />
         ) : (
           <img
-            src={EVENT_IMAGE}
+            src={getEventImage(e)}
             alt={`${e.title} — Ellevation event`}
             loading="lazy"
             className="hub-events-img"

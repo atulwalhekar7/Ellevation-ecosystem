@@ -12,6 +12,9 @@ export const EVENT_CATEGORIES = [
   "Corporate & Professional",
 ] as const;
 export type EventCategory = typeof EVENT_CATEGORIES[number];
+import VILLAGE_EXCHANGE_IMG from "../assets/EventImg/Ellevation Networking Event 1365 × 540.png";
+import LITTLE_HEARTS_IMG from "../assets/EventImg/Young Ellevation Celebration Ellevation 1365 × 540.png";
+import I_AM_WOW_IMG from "../assets/_74A8820.jpg";
 
 export type EventItem = {
   id: string;         // unique per event/session (Village Exchange runs twice)
@@ -27,6 +30,7 @@ export type EventItem = {
   address?: string;
   priceFrom?: string;
   image?: string;         // per-event image (import path)
+  imageAlt?: string;      // alt text for image
   ticketUrl?: string;     // external ticket link (add ONLY when approved + active)
   overview?: string[];    // "Event Overview" paragraphs
   whoFor?: string[];      // "Who the Event Is For"
@@ -44,13 +48,14 @@ export const EVENTS: EventItem[] = [
     date: "Fri 15 Jan 2027",
     brand: "Ellevation Hub & Ms. Ellevation",
     category: "Business & Networking",
-    title: "Ellevation Connect: The Village Exchange",
+    title: "Ellevation Networking Event",
+      image: VILLAGE_EXCHANGE_IMG,
     desc: "New Year. New Connections. Endless Possibilities. Your next business opportunity, collaboration or meaningful connection could begin with one conversation. Expand your network, exchange ideas and discover new opportunities at The Village Exchange.",
     time: "3:30 PM",
     venue: "Hillview Intercultural Community Centre",
     address: "Bentley",
-    priceFrom: "$39 per person", // TODO: proposed price – confirm with Roli before publishing
-    // ticketUrl: "",           // CTA = "Grab Your Tickets Now" only when approved link is active
+priceFrom: "$39 per person", // TODO: proposed price – confirm with Roli before publishing
+ticketUrl: "https://buy.stripe.com/6oU4gAc66cnY1Vc75j8Zq00",    // ticketUrl: "",           // CTA = "Grab Your Tickets Now" only when approved link is active
     overview: [
       "Start 2027 surrounded by people who are ready to connect, collaborate and create opportunities. The Village Exchange brings together business owners, entrepreneurs, professionals, community leaders and individuals from diverse backgrounds in a relaxed and welcoming environment. More than a traditional networking event, it is a space to exchange ideas, discover what others offer, build meaningful relationships and explore opportunities to work together.",
     ],
@@ -86,7 +91,8 @@ export const EVENTS: EventItem[] = [
     date: "Sat 30 Jan 2027",
     brand: "Ellevation Hub",
     category: "Children & Youth",
-    title: "Little Hearts Celebration 2027",
+    title: "Young Ellevation Celebration 2027",
+     image: LITTLE_HEARTS_IMG, 
     desc: "Little Hearts. Big Personalities. Endless Potential. Get dressed up, meet new friends, enjoy exciting activities, entertainment, prizes and giveaways at a special celebration where every child is encouraged to know their worth. One Event. Two Experiences. Something special for children and parents.",
     time: "12:00 PM",
     venue: "Indian Community Centre (ICC)",
@@ -126,6 +132,7 @@ export const EVENTS: EventItem[] = [
     brand: "Ms. Ellevation",
     category: "Workshops & Leadership",
     title: "I AM WOW 2027",
+     image: I_AM_WOW_IMG,   
     desc: "Recognise Her. Make Room. An inspiring celebration of women, their journeys, their value and their potential. Connect with incredible women, celebrate who you are and discover opportunities to move forward with confidence.",
     overview: [
       "Every woman deserves to be recognised, valued and given room to grow, contribute and lead. I AM WOW is Ms Ellevation’s signature women’s experience, bringing women from different backgrounds, generations and walks of life together to celebrate their journeys, recognise their strengths and explore new possibilities.",

@@ -11,11 +11,12 @@ import { DirectoryCategoriesSection, JoinDirectorySection } from "./DirectoryPag
 import { EVENTS, EVENT_CATEGORIES, EVENT_CTA } from "./EventsData";
 import type { EventItem, EventCategory } from "./EventsData";
 import EventInterestModal from "./EventInterestModal";
-import EventImg from "../../src/assets/Ms Ellevation/_74A8938.jpg";  
-
+import HUB_EVENT_IMAGE from "../assets/EventImg/Young Ellevation Celebration.png"; 
+import MIX_EVENT_IMAGE from "../assets/EventImg/Ellevation Networking Event.png";
 // Hub page: Hub events + joint events (Ms-only events hide)
 const HUB_EVENTS = EVENTS.filter(e => e.brand !== "Ms. Ellevation");
-
+const getEventImage = (e: EventItem): string =>
+  e.brand.includes("Ms. Ellevation") ? MIX_EVENT_IMAGE : HUB_EVENT_IMAGE;
 /* ── Animation Helpers (used by the Home page, Connect form + About page) ── */
 function useInView(threshold = 0.12) {
   const ref = useRef<HTMLDivElement>(null);
@@ -2228,13 +2229,13 @@ function HubEventCard({ e, onRegister }: { e: EventItem; index?: number; onRegis
         {imgFailed ? (
           <span className="hubev-img-fallback" />
         ) : (
-          <img
-            src={EventImg}  
-            alt={`${e.title} — Ellevation Hub event`}
-            loading="lazy"
-            className="hubev-img"
-            onError={() => setImgFailed(true)}
-          />
+         <img
+  src={getEventImage(e)}
+  alt={`${e.title} — Ellevation Hub event`}
+  loading="lazy"
+  className="hubev-img"
+  onError={() => setImgFailed(true)}
+/>
         )}
       </a>
       <div className="hubev-body">

@@ -16,10 +16,14 @@ import homeImage4 from "../assets/Ms Ellevation/AdobeStock_1271539281.jpeg";
 import { EVENTS, EVENT_CATEGORIES, EVENT_CTA } from "./EventsData";
 import type { EventItem, EventCategory } from "./EventsData";
 import EventInterestModal from "./EventInterestModal";
-import EVENT_IMAGE from "../../src/assets/Ms Ellevation/_74A8938.jpg";
-
+import EVENT_IMAGE_1 from "../assets/EventImg/Ellevation Networking Event.png";
+import EVENT_IMAGE_2 from "../assets/_74A8820.jpg";
 // Ms page: Ms events + joint events (Hub-only events hide)
 const MS_EVENTS = EVENTS.filter(e => e.brand.includes("Ms. Ellevation"));
+const CARD_IMAGES: Record<string, string> = {
+  "village-exchange-2027-01-15": EVENT_IMAGE_1,   // ← apni real id
+  "i-am-wow-2027-03-27": EVENT_IMAGE_2,   // ← apni real id
+};
 // ─── Types ───────────────────────────────────────────────────────────────────
 type Page = "home" | "about" | "journey" | "programs" | "membership" | "events" | "stories" | "join" | "register";
 type MembershipTier = "DISCOVER" | "RISE" | "ELEVATE" | "LEGACY";
@@ -113,13 +117,14 @@ const PAGE_META: Record<Page, { title: string; description: string }> = {
 const HOME_SLIDES = [homeImage, homeImage2, homeImage3, homeImage4];
 
 const BANNER_IMAGES = {
+  
   home: homeImage,
   about: aboutImage,      // circle of hands — community & sisterhood
   journey: "https://images.unsplash.com/photo-1607748838605-ebcbe8f15772?auto=format&fit=crop&w=1920&q=80",    // group on steps — path & progression
   programs: ProgramBanner,   // women together — programs & growth
   membership: CommunityBanner, // women collaborating — membership community
-  events: EventBanner,     // hands joined — gathering & connection
-  stories: "https://images.unsplash.com/photo-1621973856220-29115d9b5d29?auto=format&fit=crop&w=1920&q=80",    // women sitting together — intimate storytelling
+ events: EventBanner, 
+   stories: "https://images.unsplash.com/photo-1621973856220-29115d9b5d29?auto=format&fit=crop&w=1920&q=80",    // women sitting together — intimate storytelling
   join: "https://images.unsplash.com/photo-1637072103875-1b29a09d9c91?auto=format&fit=crop&w=1920&q=80",       // group of women — joining the community
 };
 
@@ -1921,13 +1926,13 @@ function MsEventCard({ e, onRegister }: { e: EventItem; onRegister: (e: EventIte
         {imgFailed ? (
           <span className="msev-img-fallback" />
         ) : (
-          <img
-            src={EVENT_IMAGE}
-            alt={`${e.title} — Ms. Ellevation event`}
-            loading="lazy"
-            className="msev-img"
-            onError={() => setImgFailed(true)}
-          />
+      <img
+  src={CARD_IMAGES[e.id] ?? e.image ?? EVENT_IMAGE_1}
+  alt={e.imageAlt ?? `${e.title} — Ms. Ellevation event`}
+  loading="lazy"
+  className="msev-img"
+  onError={() => setImgFailed(true)}
+/>
         )}
       </a>
       <div className="msev-body">

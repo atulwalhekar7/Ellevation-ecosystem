@@ -96,16 +96,11 @@ export default function EventDetailPage() {
   const more = related.length ? related : EVENTS.filter(e => e.id !== event.id).slice(0, 3);
 
   const ticketBtn = (extra = "") =>
-    event.ticketUrl ? (
-      <a href={event.ticketUrl} target="_blank" rel="noreferrer" className={`evd-btn ${extra}`}>
-        GET TICKETS
-      </a>
-    ) : (
-      <button type="button" className={`evd-btn ${extra}`} disabled>
-        TICKETS COMING SOON
-      </button>
-    );
-
+  event.ticketUrl ? (
+    <a href={event.ticketUrl} target="_blank" rel="noreferrer" className={`evd-btn ${extra}`}>
+      BOOK NOW
+    </a>
+  ) : null;
   return (
     <div className="evd-root">
       <style>{EVD_CSS}</style>
@@ -202,7 +197,7 @@ export default function EventDetailPage() {
         <aside className="evd-aside">
           <div className="evd-box">
             <p className="evd-box-kicker">Tickets</p>
-            <p className="evd-box-price">{event.priceFrom ?? "Ticket details coming soon"}</p>
+<p className="evd-box-price">{event.priceFrom ?? "Register your interest"}</p>
 
             <ul className="evd-box-rows">
               <li><Cal /><span>{event.date}</span></li>
@@ -210,10 +205,14 @@ export default function EventDetailPage() {
               <li><Pin /><span>{venueText}</span></li>
             </ul>
 
-            {ticketBtn()}
-            <button type="button" className="evd-btn evd-btn-outline" onClick={() => setRegistering(event)}>
-              REGISTER INTEREST
-            </button>
+         {ticketBtn()}
+<button
+  type="button"
+  className={`evd-btn ${event.ticketUrl ? "evd-btn-outline" : ""}`}
+  onClick={() => setRegistering(event)}
+>
+  REGISTER INTEREST
+</button>
 
             <p className="evd-box-foot">Registering interest does not reserve or guarantee a ticket.</p>
           </div>
@@ -239,14 +238,18 @@ export default function EventDetailPage() {
       {/* Mobile / tablet sticky action bar */}
       <div className="evd-mobilebar">
         <div className="evd-mobilebar-info">
-          <span className="evd-mobilebar-price">{event.priceFrom ?? "Tickets soon"}</span>
+<span className="evd-mobilebar-price">{event.priceFrom ?? "Register your interest"}</span>
           <span className="evd-mobilebar-date">{event.date}</span>
         </div>
         <div className="evd-mobilebar-btns">
-          <button type="button" className="evd-btn evd-btn-outline evd-btn-mobile" onClick={() => setRegistering(event)}>
-            INTEREST
-          </button>
-          {ticketBtn("evd-btn-mobile")}
+        <button
+  type="button"
+  className={`evd-btn evd-btn-mobile ${event.ticketUrl ? "evd-btn-outline" : ""}`}
+  onClick={() => setRegistering(event)}
+>
+  INTEREST
+</button>
+{ticketBtn("evd-btn-mobile")}
         </div>
       </div>
 
