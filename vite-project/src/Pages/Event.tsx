@@ -85,12 +85,23 @@ function HubEventCard({ e, onRegister }: { e: EventItem; onRegister: (e: EventIt
         </h3>
         <p className="hub-events-card-text">{e.desc}</p>
 
-        <div className="hub-events-actions">
-          <button type="button" className="hub-events-rsvp-btn" onClick={() => onRegister(e)}>
-            {EVENT_CTA.toUpperCase()}
-          </button>
-          <a href={eventHref(e)} className="hub-events-explore">Explore Event &gt;</a>
-        </div>
+       <div className="hub-events-actions">
+  {e.ticketUrl ? (
+    <a
+      href={e.ticketUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="hub-events-rsvp-btn"
+    >
+      BOOK NOW
+    </a>
+  ) : (
+    <button type="button" className="hub-events-rsvp-btn" onClick={() => onRegister(e)}>
+      {EVENT_CTA.toUpperCase()}
+    </button>
+  )}
+  <a href={eventHref(e)} className="hub-events-explore">Explore Event &gt;</a>
+</div>
       </div>
     </article>
   );
@@ -275,7 +286,7 @@ const EVENTS_CSS = `
 
 /* Grid view: 2 per row on desktop, 1 on tablet/mobile. Equal heights. */
 .hub-events-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; text-align:left; align-items:stretch; }
-
+a.hub-events-rsvp-btn{ text-decoration:none; }
 /* Card: white, thin lavender border, rounded corners, subtle shadow */
 .hub-events-card{
   display:flex; flex-direction:column; min-width:0; overflow:hidden;

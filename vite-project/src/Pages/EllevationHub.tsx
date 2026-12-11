@@ -2244,12 +2244,23 @@ function HubEventCard({ e, onRegister }: { e: EventItem; index?: number; onRegis
         <span className="hubev-brand">{e.brand}</span>
         <h3 className="hubev-title"><a href={hubEventHref(e)}>{e.title}</a></h3>
         <p className="hubev-desc">{e.desc}</p>
-        <div className="hubev-actions">
-          <button type="button" className="hubev-btn" onClick={() => onRegister(e)}>
-            {EVENT_CTA.toUpperCase()}
-          </button>
-          <a href={hubEventHref(e)} className="hubev-explore">Explore Event &gt;</a>
-        </div>
+      <div className="hubev-actions">
+  {e.ticketUrl ? (
+    <a
+      href={e.ticketUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="hubev-btn"
+    >
+      BOOK NOW
+    </a>
+  ) : (
+    <button type="button" className="hubev-btn" onClick={() => onRegister(e)}>
+      {EVENT_CTA.toUpperCase()}
+    </button>
+  )}
+  <a href={hubEventHref(e)} className="hubev-explore">Explore Event &gt;</a>
+</div>
       </div>
     </article>
   );
@@ -3947,6 +3958,7 @@ export default function EllevationHub() {
   font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; line-height: 1.3;
   padding: 14px 12px; border-radius: 8px; border: 2px solid #D7B264; background: #D7B264; color: #fff; cursor: pointer;
 }
+  a.hubev-btn { text-decoration: none; }
 .hubev-btn:hover { opacity: 1; filter: brightness(1.05); box-shadow: 0 8px 20px rgba(215,178,100,0.45); transform: translateY(-1px); }
 .hubev-explore { align-self: flex-start; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 500; color: #554866; text-decoration: none; }
 .hubev-explore:hover { color: #4B1E56; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #D7B264; }

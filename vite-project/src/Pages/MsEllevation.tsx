@@ -1941,12 +1941,23 @@ function MsEventCard({ e, onRegister }: { e: EventItem; onRegister: (e: EventIte
         <span className="msev-brand">{e.brand}</span>
         <h3 className="msev-title"><a href={eventHref(e)}>{e.title}</a></h3>
         <p className="msev-desc">{e.desc}</p>
-        <div className="msev-actions">
-          <button type="button" className="msev-btn" onClick={() => onRegister(e)}>
-            {EVENT_CTA.toUpperCase()}
-          </button>
-          <a href={eventHref(e)} className="msev-explore">Explore Event &gt;</a>
-        </div>
+      <div className="msev-actions">
+  {e.ticketUrl ? (
+    <a
+      href={e.ticketUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="msev-btn"
+    >
+      BOOK NOW
+    </a>
+  ) : (
+    <button type="button" className="msev-btn" onClick={() => onRegister(e)}>
+      {EVENT_CTA.toUpperCase()}
+    </button>
+  )}
+  <a href={eventHref(e)} className="msev-explore">Explore Event &gt;</a>
+</div>
       </div>
     </article>
   );
@@ -3574,7 +3585,7 @@ input::placeholder,textarea::placeholder{color:#7a6a8c;}        select option{co
    (palette per brief: #F7F4FA / #FFFFFF / #451D53 / #D4AD60 / #E8DFF0 / #51465C)
    ═══════════════════════════════════════ */
 .msev-wrap { max-width: 1100px; margin: 0 auto; }
-
+a.msev-btn { text-decoration: none; }
 .msev-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
 .msev-count { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; color: #51465C; }
 .msev-toggle { display: inline-flex; padding: 4px; gap: 4px; background: #fff; border: 1.5px solid #E8DFF0; border-radius: 100px; }
