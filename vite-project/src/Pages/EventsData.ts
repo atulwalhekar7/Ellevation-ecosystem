@@ -16,6 +16,16 @@ import VILLAGE_EXCHANGE_IMG from "../assets/EventImg/Ellevation Networking Event
 import LITTLE_HEARTS_IMG from "../assets/EventImg/Young Ellevation Celebration Ellevation 1365 × 540.png";
 import I_AM_WOW_IMG from "../assets/_74A8820.jpg";
 
+
+export type TicketOption = {
+  id: string;
+  label: string;
+  earlyUrl?: string;     // Early Bird Stripe link (optional)
+  earlyPrice?: string;
+  standardUrl: string;   // standard Stripe link
+  standardPrice: string;
+};
+
 export type EventItem = {
   id: string;         // unique per event/session (Village Exchange runs twice)
   date: string;       // proposed date, not a confirmed booking
@@ -32,6 +42,9 @@ export type EventItem = {
   image?: string;         // per-event image (import path)
   imageAlt?: string;      // alt text for image
   ticketUrl?: string;     // external ticket link (add ONLY when approved + active)
+   ticketOptions?: TicketOption[]; // dropdown tickets (Stripe links per group)
+  earlyBirdEnds?: string;         // ISO date, Early Bird switches to standard after this
+  earlyBirdNote?: string; 
   overview?: string[];    // "Event Overview" paragraphs
   whoFor?: string[];      // "Who the Event Is For"
   benefits?: string[];    // "Benefits of Attending"  (NEW field)
@@ -50,7 +63,7 @@ export const EVENTS: EventItem[] = [
     category: "Business & Networking",
     title: "Ellevation Networking Event",
       image: VILLAGE_EXCHANGE_IMG,
-    desc: "New Year. New Connections. Endless Possibilities. Your next business opportunity, collaboration or meaningful connection could begin with one conversation. Expand your network, exchange ideas and discover new opportunities at The Village Exchange.",
+    desc: "New Year. New Connections. Endless Possibilities. Your next business opportunity, collaboration or meaningful connection could begin with one conversation. Expand your network, exchange ideas and discover new opportunities at Ellevation Networking Event.",
     time: "3:30 PM",
     venue: "Hillview Intercultural Community Centre",
     address: "Bentley",
@@ -97,7 +110,51 @@ ticketUrl: "https://buy.stripe.com/6oU4gAc66cnY1Vc75j8Zq00",    // ticketUrl: ""
     time: "12:00 PM",
     venue: "Indian Community Centre (ICC)",
     address: "Willetton",
-    // ticketUrl: "",
+    priceFrom: "Tickets from $10",
+    earlyBirdEnds: "2027-01-01T00:00:00+08:00", // Early Bird ends 31 Dec 2026 (Perth time)
+    earlyBirdNote: "Early Bird prices until 31 Dec 2026",
+    ticketOptions: [
+      {
+        id: "a1", label: "1 Adult",
+        earlyUrl: "https://buy.stripe.com/14A00kfii0Fg8jAblz8Zq03", earlyPrice: "$10",
+        standardUrl: "https://buy.stripe.com/eVq3cw8TUcnYarI2P38Zq09", standardPrice: "$10",
+      },
+      {
+        id: "c1", label: "1 Child",
+        earlyUrl: "https://buy.stripe.com/cNi5kE5HIafQarIblz8Zq01", earlyPrice: "$20",
+        standardUrl: "https://buy.stripe.com/cNidRafiids29nEahv8Zq08", standardPrice: "$25",
+      },
+      {
+        id: "vip", label: "1 VIP Child",
+        earlyUrl: "https://buy.stripe.com/aFa3cw0nogEeczQ2P38Zq02", earlyPrice: "$40",
+        standardUrl: "https://buy.stripe.com/aFa3cw0nogEeczQ2P38Zq02", standardPrice: "$40",
+      },
+      {
+        id: "a1c1", label: "1 Adult + 1 Child",
+        // TODO: add earlyUrl + earlyPrice "$30" when the Early Bird link exists
+        standardUrl: "https://buy.stripe.com/cNi6oIeeeew6arI75j8Zq0c", standardPrice: "$35",
+      },
+      {
+        id: "a1c2", label: "1 Adult + 2 Children",
+        earlyUrl: "https://buy.stripe.com/6oUbJ2gmm87I57ogFT8Zq04", earlyPrice: "$45",
+        standardUrl: "https://buy.stripe.com/4gM5kEb222No1Vc4Xb8Zq0a", standardPrice: "$50",
+      },
+      {
+        id: "a1c3", label: "1 Adult + 3 Children",
+        // TODO: add earlyUrl + earlyPrice "$60" when the Early Bird link exists
+        standardUrl: "https://buy.stripe.com/8x2fZidaafAa7fw89n8Zq0d", standardPrice: "$65",
+      },
+      {
+        id: "a2c2", label: "2 Adults + 2 Children",
+        earlyUrl: "https://buy.stripe.com/14A9AU1rs5ZA2Zg89n8Zq05", earlyPrice: "$60",
+        standardUrl: "https://buy.stripe.com/6oU00k4DE73E8jAdtH8Zq0b", standardPrice: "$65",
+      },
+      {
+        id: "a2c3", label: "2 Adults + 3 Children",
+        // TODO: add earlyUrl + earlyPrice "$75" when the Early Bird link exists
+        standardUrl: "https://buy.stripe.com/9B64gAeeecnYdDU75j8Zq0e", standardPrice: "$80",
+      },
+    ],    // ticketUrl: "",
     overview: [
       "Young Ellevation Celebration is a fun and meaningful experience celebrating children, their individuality and their potential. Through our 2027 theme, Know Your Worth, we want children to recognise that they are valuable, capable and have something unique to offer. It is an opportunity for children to dress up, express themselves, make new friends and create wonderful memories in a positive and welcoming environment.",
       "While the children enjoy their celebration, parents and carers can relax, connect and socialise in our dedicated Parents’ Social Lounge.",

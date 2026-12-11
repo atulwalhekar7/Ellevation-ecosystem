@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import EventInterestModal from "./EventInterestModal";
 import { EVENTS, type EventItem } from "./EventsData";
 import DEFAULT_IMAGE from "../../src/assets/Ms Ellevation/_74A8938.jpg";
+import { TicketPicker, TicketBookButton } from "./TicketPicker";
 
 const href = (e: EventItem) => `/events/${e.id}`;
 
@@ -205,16 +206,21 @@ export default function EventDetailPage() {
               <li><Pin /><span>{venueText}</span></li>
             </ul>
 
-         {ticketBtn()}
-<button
-  type="button"
-  className={`evd-btn ${event.ticketUrl ? "evd-btn-outline" : ""}`}
-  onClick={() => setRegistering(event)}
->
-  REGISTER INTEREST
-</button>
-
-            <p className="evd-box-foot">Registering interest does not reserve or guarantee a ticket.</p>
+                   {event.ticketOptions ? (
+              <TicketPicker event={event} />
+            ) : (
+              <>
+                {ticketBtn()}
+                <button
+                  type="button"
+                  className={`evd-btn ${event.ticketUrl ? "evd-btn-outline" : ""}`}
+                  onClick={() => setRegistering(event)}
+                >
+                  REGISTER INTEREST
+                </button>
+                <p className="evd-box-foot">Registering interest does not reserve or guarantee a ticket.</p>
+              </>
+            )}
           </div>
         </aside>
       </div>
@@ -241,15 +247,21 @@ export default function EventDetailPage() {
 <span className="evd-mobilebar-price">{event.priceFrom ?? "Register your interest"}</span>
           <span className="evd-mobilebar-date">{event.date}</span>
         </div>
-        <div className="evd-mobilebar-btns">
-        <button
-  type="button"
-  className={`evd-btn evd-btn-mobile ${event.ticketUrl ? "evd-btn-outline" : ""}`}
-  onClick={() => setRegistering(event)}
->
-  INTEREST
-</button>
-{ticketBtn("evd-btn-mobile")}
+               <div className="evd-mobilebar-btns">
+          {event.ticketOptions ? (
+            <TicketBookButton event={event} className="evd-btn evd-btn-mobile" />
+          ) : (
+            <>
+              <button
+                type="button"
+                className={`evd-btn evd-btn-mobile ${event.ticketUrl ? "evd-btn-outline" : ""}`}
+                onClick={() => setRegistering(event)}
+              >
+                INTEREST
+              </button>
+              {ticketBtn("evd-btn-mobile")}
+            </>
+          )}
         </div>
       </div>
 

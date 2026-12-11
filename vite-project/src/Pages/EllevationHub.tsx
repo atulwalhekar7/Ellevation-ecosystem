@@ -10,6 +10,7 @@ import DirectoryExplorer from "./DirectoryExplorer";
 import { DirectoryCategoriesSection, JoinDirectorySection } from "./DirectoryPages";
 import { EVENTS, EVENT_CATEGORIES, EVENT_CTA } from "./EventsData";
 import type { EventItem, EventCategory } from "./EventsData";
+import { TicketBookButton } from "./TicketPicker";
 import EventInterestModal from "./EventInterestModal";
 import HUB_EVENT_IMAGE from "../assets/EventImg/Young Ellevation Celebration.png"; 
 import MIX_EVENT_IMAGE from "../assets/EventImg/Ellevation Networking Event.png";
@@ -2244,8 +2245,10 @@ function HubEventCard({ e, onRegister }: { e: EventItem; index?: number; onRegis
         <span className="hubev-brand">{e.brand}</span>
         <h3 className="hubev-title"><a href={hubEventHref(e)}>{e.title}</a></h3>
         <p className="hubev-desc">{e.desc}</p>
-      <div className="hubev-actions">
-  {e.ticketUrl ? (
+   <div className="hubev-actions">
+  {e.ticketOptions ? (
+    <TicketBookButton event={e} className="hubev-btn" />
+  ) : e.ticketUrl ? (
     <a
       href={e.ticketUrl}
       target="_blank"

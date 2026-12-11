@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import EventInterestModal from "./EventInterestModal";
+import { TicketBookButton } from "./TicketPicker";
 import {
   EVENTS,
   EVENT_CATEGORIES,
@@ -85,8 +86,10 @@ function HubEventCard({ e, onRegister }: { e: EventItem; onRegister: (e: EventIt
         </h3>
         <p className="hub-events-card-text">{e.desc}</p>
 
-       <div className="hub-events-actions">
-  {e.ticketUrl ? (
+   <div className="hub-events-actions">
+  {e.ticketOptions ? (
+    <TicketBookButton event={e} className="hub-events-rsvp-btn" />
+  ) : e.ticketUrl ? (
     <a
       href={e.ticketUrl}
       target="_blank"
