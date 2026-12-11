@@ -7,14 +7,28 @@ const isEarlyBird = (e: EventItem) =>
   !!e.earlyBirdEnds && Date.now() < new Date(e.earlyBirdEnds).getTime();
 
 /* URL and price always come from the same phase, so they can never disagree */
-const pick = (o: TicketOption, early: boolean) =>
-  early && o.earlyUrl
-    ? { url: o.earlyUrl, price: o.earlyPrice ?? o.standardPrice }
-    : { url: o.standardUrl, price: o.standardPrice };
+/* URL, price and the Early Bird flag always come from the same phase */
+const pick = (o: TicketOption, early: boolean) => {
+  const useEarly = early && !!o.earlyUrl;
+  return useEarly
+    ? { url: o.earlyUrl as string, price: o.earlyPrice ?? o.standardPrice, isEarly: true }
+    : { url: o.standardUrl, price: o.standardPrice, isEarly: false };
+};
 
 export function TicketPicker({ event }: { event: EventItem }) {
   const options = event.ticketOptions ?? [];
   const early = isEarlyBird(event);
+  const earlyOptions = options.filter(o => pick(o, early).isEarly);
+const otherOptions = options.filter(o => !pick(o, early).isEarly);
+
+const renderOption = (o: TicketOption) => {
+  const p = pick(o, early);
+  return (
+    <option key={o.id} value={o.id}>
+      {o.label}{p.isEarly ? " (Early Bird)" : ""} — {p.price}
+    </option>
+  );
+};
   const [id, setId] = useState("");
   const chosen = options.find(o => o.id === id);
   const result = chosen ? pick(chosen, early) : null;
@@ -33,14 +47,28 @@ export function TicketPicker({ event }: { event: EventItem }) {
           onChange={e => setId(e.target.value)}
         >
           <option value="" disabled>Select your group</option>
-          {options.map(o => (
-            <option key={o.id} value={o.id}>{o.label} — {pick(o, early).price}</option>
-          ))}
+        {earlyOptions.length > 0 ? (
+  <>
+    <optgroup label="Early Bird prices">
+      {earlyOptions.map(renderOption)}
+    </optgroup>
+    {otherOptions.length > 0 && (
+      <optgroup label="Standard prices">
+        {otherOptions.map(renderOption)}
+      </optgroup>
+    )}
+  </>
+) : (
+  options.map(renderOption)
+)}
         </select>
       </div>
 
-      {result && <p className="tkt-total">Total: <strong>{result.price}</strong></p>}
-
+{result && (
+  <p className="tkt-total">
+    Total: <strong>{result.price}</strong>{result.isEarly ? " (Early Bird price)" : ""}
+  </p>
+)}
       <button
         type="button"
         className="tkt-btn"
@@ -113,4 +141,5 @@ const TKT_CSS = `
 [data-theme="dark"] .tkt-select{ background:#140c1f; border-color:rgba(155,109,190,.3); color:#e8e0f8; }
 [data-theme="dark"] .tkt-select-wrap::after{ border-color:#d9a8cd; }
 [data-theme="dark"] .tkt-close{ background:#241735; color:#d9a8cd; }
+[data-theme="dark"] .tkt-early{ color:#f3d9a0; background:rgba(212,173,96,.18); border:1px solid rgba(212,173,96,.45); }
 `;

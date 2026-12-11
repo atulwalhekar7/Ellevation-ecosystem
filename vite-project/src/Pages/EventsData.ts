@@ -68,7 +68,7 @@ export const EVENTS: EventItem[] = [
     venue: "Hillview Intercultural Community Centre",
     address: "Bentley",
 priceFrom: "$39 per person", // TODO: proposed price – confirm with Roli before publishing
-ticketUrl: "https://buy.stripe.com/6oU4gAc66cnY1Vc75j8Zq00",    // ticketUrl: "",           // CTA = "Grab Your Tickets Now" only when approved link is active
+ticketUrl: "https://buy.stripe.com/bJe7sMeee3Rs57o3T78Zq0t",    // ticketUrl: "",           // CTA = "Grab Your Tickets Now" only when approved link is active
     overview: [
       "Start 2027 surrounded by people who are ready to connect, collaborate and create opportunities. The Ellevation Networking Event brings together business owners, entrepreneurs, professionals, community leaders and individuals from diverse backgrounds in a relaxed and welcoming environment. More than a traditional networking event, it is a space to exchange ideas, discover what others offer, build meaningful relationships and explore opportunities to work together.",
     ],
@@ -116,43 +116,43 @@ ticketUrl: "https://buy.stripe.com/6oU4gAc66cnY1Vc75j8Zq00",    // ticketUrl: ""
     ticketOptions: [
       {
         id: "a1", label: "1 Adult",
-        earlyUrl: "https://buy.stripe.com/14A00kfii0Fg8jAblz8Zq03", earlyPrice: "$10",
-        standardUrl: "https://buy.stripe.com/eVq3cw8TUcnYarI2P38Zq09", standardPrice: "$10",
+        earlyUrl: "https://buy.stripe.com/9B68wQc662No8jAahv8Zq0n", earlyPrice: "$10",
+        standardUrl: "https://buy.stripe.com/4gMeVe2vwbjU43k9dr8Zq0v", standardPrice: "$10",
       },
       {
         id: "c1", label: "1 Child",
-        earlyUrl: "https://buy.stripe.com/cNi5kE5HIafQarIblz8Zq01", earlyPrice: "$20",
-        standardUrl: "https://buy.stripe.com/cNidRafiids29nEahv8Zq08", standardPrice: "$25",
+        earlyUrl: "https://buy.stripe.com/8x200keee4Vw43kdtH8Zq0l", earlyPrice: "$20",
+        standardUrl: "https://buy.stripe.com/6oU8wQ2vwds27fw75j8Zq0u", standardPrice: "$25",
       },
       {
         id: "vip", label: "1 VIP Child",
-        earlyUrl: "https://buy.stripe.com/aFa3cw0nogEeczQ2P38Zq02", earlyPrice: "$40",
-        standardUrl: "https://buy.stripe.com/aFa3cw0nogEeczQ2P38Zq02", standardPrice: "$40",
+        earlyUrl: "https://buy.stripe.com/00w3cweeegEe1Vcahv8Zq0m", earlyPrice: "$40",
+        standardUrl: "https://buy.stripe.com/00w3cweeegEe1Vcahv8Zq0m", standardPrice: "$40",
       },
       {
         id: "a1c1", label: "1 Adult + 1 Child",
         // TODO: add earlyUrl + earlyPrice "$30" when the Early Bird link exists
-        standardUrl: "https://buy.stripe.com/cNi6oIeeeew6arI75j8Zq0c", standardPrice: "$35",
+        standardUrl: "https://buy.stripe.com/dRm7sM5HIfAa0R83T78Zq0h", standardPrice: "$35",
       },
       {
         id: "a1c2", label: "1 Adult + 2 Children",
-        earlyUrl: "https://buy.stripe.com/6oUbJ2gmm87I57ogFT8Zq04", earlyPrice: "$45",
-        standardUrl: "https://buy.stripe.com/4gM5kEb222No1Vc4Xb8Zq0a", standardPrice: "$50",
+        earlyUrl: "https://buy.stripe.com/cNiaEY7PQ3RsbvMgFT8Zq0o", earlyPrice: "$45",
+        standardUrl: "https://buy.stripe.com/7sYbJ2daa5ZA0R8blz8Zq0j", standardPrice: "$50",
       },
       {
         id: "a1c3", label: "1 Adult + 3 Children",
         // TODO: add earlyUrl + earlyPrice "$60" when the Early Bird link exists
-        standardUrl: "https://buy.stripe.com/8x2fZidaafAa7fw89n8Zq0d", standardPrice: "$65",
+        standardUrl: "https://buy.stripe.com/cNi14ogmm5ZA43kcpD8Zq0g", standardPrice: "$65",
       },
       {
         id: "a2c2", label: "2 Adults + 2 Children",
-        earlyUrl: "https://buy.stripe.com/14A9AU1rs5ZA2Zg89n8Zq05", earlyPrice: "$60",
-        standardUrl: "https://buy.stripe.com/6oU00k4DE73E8jAdtH8Zq0b", standardPrice: "$65",
+        earlyUrl: "https://buy.stripe.com/8x214o2vw3RsdDUfBP8Zq0p", earlyPrice: "$60",
+        standardUrl: "https://buy.stripe.com/bJe7sM2vw5ZA2Zg0GV8Zq0i", standardPrice: "$65",
       },
       {
         id: "a2c3", label: "2 Adults + 3 Children",
         // TODO: add earlyUrl + earlyPrice "$75" when the Early Bird link exists
-        standardUrl: "https://buy.stripe.com/9B64gAeeecnYdDU75j8Zq0e", standardPrice: "$80",
+        standardUrl: "https://buy.stripe.com/bJe14o0no2No57odtH8Zq0f", standardPrice: "$80",
       },
     ],    // ticketUrl: "",
     overview: [
