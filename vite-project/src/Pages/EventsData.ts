@@ -57,7 +57,7 @@ export const EVENTS: EventItem[] = [
 priceFrom: "$39 per person", // TODO: proposed price – confirm with Roli before publishing
 ticketUrl: "https://buy.stripe.com/6oU4gAc66cnY1Vc75j8Zq00",    // ticketUrl: "",           // CTA = "Grab Your Tickets Now" only when approved link is active
     overview: [
-      "Start 2027 surrounded by people who are ready to connect, collaborate and create opportunities. The Village Exchange brings together business owners, entrepreneurs, professionals, community leaders and individuals from diverse backgrounds in a relaxed and welcoming environment. More than a traditional networking event, it is a space to exchange ideas, discover what others offer, build meaningful relationships and explore opportunities to work together.",
+      "Start 2027 surrounded by people who are ready to connect, collaborate and create opportunities. The Ellevation Networking Event brings together business owners, entrepreneurs, professionals, community leaders and individuals from diverse backgrounds in a relaxed and welcoming environment. More than a traditional networking event, it is a space to exchange ideas, discover what others offer, build meaningful relationships and explore opportunities to work together.",
     ],
     whoFor: [
       "Business owners and entrepreneurs",
@@ -99,7 +99,7 @@ ticketUrl: "https://buy.stripe.com/6oU4gAc66cnY1Vc75j8Zq00",    // ticketUrl: ""
     address: "Willetton",
     // ticketUrl: "",
     overview: [
-      "Little Hearts Celebration is a fun and meaningful experience celebrating children, their individuality and their potential. Through our 2027 theme, Know Your Worth, we want children to recognise that they are valuable, capable and have something unique to offer. It is an opportunity for children to dress up, express themselves, make new friends and create wonderful memories in a positive and welcoming environment.",
+      "Young Ellevation Celebration is a fun and meaningful experience celebrating children, their individuality and their potential. Through our 2027 theme, Know Your Worth, we want children to recognise that they are valuable, capable and have something unique to offer. It is an opportunity for children to dress up, express themselves, make new friends and create wonderful memories in a positive and welcoming environment.",
       "While the children enjoy their celebration, parents and carers can relax, connect and socialise in our dedicated Parents’ Social Lounge.",
     ],
     whoFor: [
