@@ -45,6 +45,8 @@ export type EventItem = {
    ticketOptions?: TicketOption[]; // dropdown tickets (Stripe links per group)
   earlyBirdEnds?: string;         // ISO date, Early Bird switches to standard after this
   earlyBirdNote?: string; 
+  pickerLabel?: string;       // label above the dropdown
+  pickerPlaceholder?: string;
   overview?: string[];    // "Event Overview" paragraphs
   whoFor?: string[];      // "Who the Event Is For"
   benefits?: string[];    // "Benefits of Attending"  (NEW field)
@@ -67,8 +69,23 @@ export const EVENTS: EventItem[] = [
     time: "3:30 PM",
     venue: "Hillview Intercultural Community Centre",
     address: "Bentley",
-priceFrom: "$39 per person", // TODO: proposed price – confirm with Roli before publishing
-ticketUrl: "https://buy.stripe.com/bJe7sMeee3Rs57o3T78Zq0t",    // ticketUrl: "",           // CTA = "Grab Your Tickets Now" only when approved link is active
+priceFrom: "From $35.10 per person",
+pickerLabel: "Choose your ticket",
+pickerPlaceholder: "Select a ticket type",
+ticketOptions: [
+  {
+    id: "early",
+    label: "Early Bird ticket (first 10 only, 1 ticket)",
+    standardUrl: "https://buy.stripe.com/dRmfZi5HIew68jA2P38Zq0x",
+    standardPrice: "$35.10",
+  },
+  {
+    id: "standard",
+    label: "Standard ticket (choose quantity on next page)",
+    standardUrl: "https://buy.stripe.com/00w28sdaa9bM8jAcpD8Zq0w",
+    standardPrice: "$39 each",
+  },
+],
     overview: [
       "Start 2027 surrounded by people who are ready to connect, collaborate and create opportunities. The Ellevation Networking Event brings together business owners, entrepreneurs, professionals, community leaders and individuals from diverse backgrounds in a relaxed and welcoming environment. More than a traditional networking event, it is a space to exchange ideas, discover what others offer, build meaningful relationships and explore opportunities to work together.",
     ],
@@ -106,7 +123,7 @@ ticketUrl: "https://buy.stripe.com/bJe7sMeee3Rs57o3T78Zq0t",    // ticketUrl: ""
     category: "Children & Youth",
     title: "Young Ellevation Celebration 2027",
      image: LITTLE_HEARTS_IMG, 
-    desc: "Little Hearts. Big Personalities. Endless Potential. Get dressed up, meet new friends, enjoy exciting activities, entertainment, prizes and giveaways at a special celebration where every child is encouraged to know their worth. One Event. Two Experiences. Something special for children and parents.",
+    desc: "Young Ellevation. Big Personalities. Endless Potential. Get dressed up, meet new friends, enjoy exciting activities, entertainment, prizes and giveaways at a special celebration where every child is encouraged to know their worth. One Event. Two Experiences. Something special for children and parents.",
     time: "12:00 PM",
     venue: "Indian Community Centre (ICC)",
     address: "Willetton",

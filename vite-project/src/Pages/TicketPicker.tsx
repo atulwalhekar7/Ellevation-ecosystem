@@ -38,8 +38,7 @@ const renderOption = (o: TicketOption) => {
       <style>{TKT_CSS}</style>
       {early && event.earlyBirdNote && <span className="tkt-early">{event.earlyBirdNote}</span>}
 
-      <label className="tkt-label" htmlFor={`tkt-${event.id}`}>Who is coming?</label>
-      <div className="tkt-select-wrap">
+<option value="" disabled>{event.pickerPlaceholder ?? "Select your group"}</option>      <div className="tkt-select-wrap">
         <select
           id={`tkt-${event.id}`}
           className="tkt-select"
@@ -64,7 +63,7 @@ const renderOption = (o: TicketOption) => {
         </select>
       </div>
 
-{result && (
+{result && !result.price.includes("each") && (
   <p className="tkt-total">
     Total: <strong>{result.price}</strong>{result.isEarly ? " (Early Bird price)" : ""}
   </p>

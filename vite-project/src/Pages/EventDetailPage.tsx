@@ -206,14 +206,15 @@ export default function EventDetailPage() {
               <li><Pin /><span>{venueText}</span></li>
             </ul>
 
-                   {event.ticketOptions ? (
+                            {event.ticketOptions ? (
               <TicketPicker event={event} />
+            ) : event.ticketUrl ? (
+              ticketBtn()
             ) : (
               <>
-                {ticketBtn()}
                 <button
                   type="button"
-                  className={`evd-btn ${event.ticketUrl ? "evd-btn-outline" : ""}`}
+                  className="evd-btn"
                   onClick={() => setRegistering(event)}
                 >
                   REGISTER INTEREST
@@ -247,20 +248,19 @@ export default function EventDetailPage() {
 <span className="evd-mobilebar-price">{event.priceFrom ?? "Register your interest"}</span>
           <span className="evd-mobilebar-date">{event.date}</span>
         </div>
-               <div className="evd-mobilebar-btns">
+                    <div className="evd-mobilebar-btns">
           {event.ticketOptions ? (
             <TicketBookButton event={event} className="evd-btn evd-btn-mobile" />
+          ) : event.ticketUrl ? (
+            ticketBtn("evd-btn-mobile")
           ) : (
-            <>
-              <button
-                type="button"
-                className={`evd-btn evd-btn-mobile ${event.ticketUrl ? "evd-btn-outline" : ""}`}
-                onClick={() => setRegistering(event)}
-              >
-                INTEREST
-              </button>
-              {ticketBtn("evd-btn-mobile")}
-            </>
+            <button
+              type="button"
+              className="evd-btn evd-btn-mobile"
+              onClick={() => setRegistering(event)}
+            >
+              INTEREST
+            </button>
           )}
         </div>
       </div>
