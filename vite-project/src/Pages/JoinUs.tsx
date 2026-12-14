@@ -1,11 +1,8 @@
 import { useState, useRef, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 
-import emailjs from "@emailjs/browser";
 
-const EMAILJS_SERVICE_ID = "service_ncrzorh";   
-const EMAILJS_PUBLIC_KEY = "RtPgLiN1d2G9V2EYH";    
-const EMAILJS_TEMPLATE_3 = "template_oxzm6qp";  
+import { sendCombined, H3, table, para } from "../Emailjs/combinedMail";
 
 type PathKey = "ms-ellevation" | "hub";
 type Billing = "annual" | "monthly";
@@ -408,47 +405,46 @@ export default function JoinPage() {
     setSending(true);
     setSendError("");
 
-    const templateParams = {
-      // common variables
-      form_name: "Get Involved Form",
-      site_name: "Ellevation",
-      page_name: "Get Involved Page",
-      submitted_at: new Date().toLocaleString("en-AU", { timeZone: "Australia/Sydney" }),
-      from_name: `${form.firstName.trim()} ${form.lastName.trim()}`,
-
-      // Template 3 variables
-      membership_selection: `${path.title} – ${membership.name} (${membership.subtitle})`,
-      first_name: form.firstName.trim(),
-      last_name: form.lastName.trim(),
-      user_email: form.email.trim(),
-      phone_number: form.phone.trim() || "Not provided",
-      location: form.location.trim(),
-      profession: form.profession.trim(),
-      organisation_name: form.organisation.trim() || "Not provided",
-      billing_frequency:
-        form.billing === "annual"
-          ? `Annual (${money(membership.annual)} per year)`
-          : `Monthly (${money(membership.monthly)} per month)`,
-      heard_about_us: form.referral,
-      membership_goals: form.goals.trim(),
-      privacy_agreed: form.agree ? "Yes" : "No",
-      terms_agreed: form.agree ? "Yes" : "No",
-    };
+       const membershipSelection = `${path.title} – ${membership.name} (${membership.subtitle})`;
+    const billingText =
+      form.billing === "annual"
+        ? `Annual (${money(membership.annual)} per year)`
+        : `Monthly (${money(membership.monthly)} per month)`;
 
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_3,
-        templateParams,
-        { publicKey: EMAILJS_PUBLIC_KEY }
-      );
+      await sendCombined({
+        form_title: "New Membership Application",
+        form_name: "Get Involved Form",
+        page_name: "Get Involved Page",
+        highlight_label: "Membership Selected",
+        highlight_title: membershipSelection,
+        highlight_sub: `Billing: ${billingText}`,
+        reply_to: form.email.trim(),
+        details_html:
+          H3("Applicant Details", true) +
+          table([
+            ["First Name", form.firstName.trim()],
+            ["Last Name", form.lastName.trim()],
+            ["Email", form.email.trim()],
+            ["Phone", form.phone.trim() || "Not provided"],
+            ["Location", form.location.trim()],
+            ["Profession / Industry", form.profession.trim()],
+            ["Organisation", form.organisation.trim() || "Not provided"],
+            ["Heard About Us", form.referral],
+          ]) +
+          H3("What they hope to gain") + para(form.goals.trim()) +
+          H3("Agreements") +
+          para(`Privacy Policy agreed: ${form.agree ? "Yes" : "No"}\nTerms & Conditions agreed: ${form.agree ? "Yes" : "No"}`),
+      });
       setSubmitted(true);
- } catch (err: any) {
-  console.error("EmailJS error:", err);
-  const status = err?.status;
-  const text = err?.text || err?.message || "Unknown error";
-  setSendError(`Send failed (${status ?? "no status"}): ${text}`);
-}
+    } catch (err: any) {
+      console.error("EmailJS error:", err);
+      const status = err?.status;
+      const text = err?.text || err?.message || "Unknown error";
+      setSendError(`Send failed (${status ?? "no status"}): ${text}`);
+    } finally {
+      setSending(false);
+    }
   };
 
   const resetAll = () => {

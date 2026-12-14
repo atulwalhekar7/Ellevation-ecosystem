@@ -14,6 +14,8 @@ import { TicketBookButton } from "./TicketPicker";
 import EventInterestModal from "./EventInterestModal";
 import HUB_EVENT_IMAGE from "../assets/EventImg/Young Ellevation Celebration.png"; 
 import MIX_EVENT_IMAGE from "../assets/EventImg/Ellevation Networking Event.png";
+import OPPORTUNITY_BANNER from "../assets/Internship Opportunities for Everyone.png";
+import { submitOpportunity } from "../Emailjs/combinedMail";
 // Hub page: Hub events + joint events (Ms-only events hide)
 const HUB_EVENTS = EVENTS.filter(e => e.brand !== "Ms. Ellevation");
 const getEventImage = (e: EventItem): string =>
@@ -457,6 +459,8 @@ const OPPORTUNITY_TYPES = [
 const OPPORTUNITY_CATEGORIES = [
   "All Openings",
   "Jobs & Work",
+    "Internships",
+
   "Collaborations",
   "Professional Development",
   "Grants & Funding",
@@ -476,10 +480,51 @@ type OpportunityListing = {
   applyUrl: string;
 };
 
-// Demo listings only — final Hub opportunity board to be confirmed by Hannah.
+/* ── Opportunity Board: launch offer + packages (client brief, Dec 2026) ── */
+// Free listings until 1 March 2027 inclusive (Perth). Paid from 2 March 2027.
+const PAID_LISTINGS_START = new Date("2027-03-02T00:00:00+08:00");
+const isLaunchOffer = () => new Date() < PAID_LISTINGS_START;
+
+type ListingPackage = { id: string; label: string; price: number; days: number };
+const JOB_PACKAGES: ListingPackage[] = [
+  { id: "job-standard", label: "Standard Job Listing", price: 19, days: 30 },
+  { id: "job-featured", label: "Featured Job Listing", price: 39, days: 40 }, // confirm: brief also says 45
+  { id: "job-premium",  label: "Premium Job Listing",  price: 59, days: 60 }, // confirm: brief also says 45
+];
+const INTERNSHIP_PACKAGES: ListingPackage[] = [
+  { id: "int-standard", label: "Standard Internship Listing", price: 15, days: 30 },
+  { id: "int-featured", label: "Featured Internship Listing", price: 25, days: 45 },
+];
+
+const JOB_BENEFITS: { label: string; values: [string, string, string] }[] = [
+  { label: "Listing duration",                values: ["30 days", "40 days", "60 days"] },
+  { label: "Company logo",                    values: ["✓", "✓", "✓"] },
+  { label: "Full role description",           values: ["✓", "✓", "✓"] },
+  { label: "Pay and remuneration details",    values: ["✓", "✓", "✓"] },
+  { label: "Application instructions",        values: ["✓", "✓", "✓"] },
+  { label: "Opportunity Board listing",       values: ["✓", "✓", "✓"] },
+  { label: "Featured placement",              values: ["—", "✓", "✓"] },
+  { label: "Collective social media promotion", values: ["—", "✓", "✓"] },
+  { label: "Newsletter inclusion",            values: ["—", "✓", "✓"] },
+  { label: "Priority placement",              values: ["—", "—", "✓"] },
+  { label: "Dedicated social media spotlight", values: ["—", "—", "✓"] },
+];
+
+const MEMBERSHIP_LISTING_ENTITLEMENTS = [
+  { tier: "Belong",         note: "Pay per listing" },
+  { tier: "Grow",           note: "2 jobs and 2 internships per year" },
+  { tier: "Influence",      note: "6 jobs/internships per year (allocation to be confirmed)" },
+  { tier: "Partner",        note: "Unlimited jobs and internships" },
+  { tier: "Legacy Partner", note: "Unlimited jobs and internships; Premium Job Listing for jobs only" },
+];
+
+const EMPLOYMENT_TYPES = ["Full-time", "Part-time", "Casual", "Contract", "Apprenticeship or traineeship"];
+const PAY_BASES = ["Hourly", "Annual", "Other"];
+const INTERNSHIP_ARRANGEMENTS = ["Paid", "Approved vocational placement", "Other lawful unpaid arrangement"];
+
 const OPPORTUNITY_LISTINGS: OpportunityListing[] = [
-  { title: "Community Engagement Coordinator", org: "Ellevation Hub", category: "Jobs & Work", type: "Part-time", location: "Perth, WA", deadline: "Rolling", desc: "Coordinate community events and directory partnerships across Perth's CALD communities.", applyUrl: "#" },
-  { title: "Junior Graphic Designer", org: "Partner Business — Creative Studio", category: "Jobs & Work", type: "Contract", location: "Remote / Perth", deadline: "15 Sep 2025", desc: "Support brand and social content for a directory member's growing creative studio.", applyUrl: "#" },
+{ title: "Community Engagement Coordinator", org: "Ellevation Hub", category: "Jobs & Work", type: "Part-time", location: "Perth, WA", deadline: "Rolling", desc: "Coordinate community events and directory partnerships across Perth's CALD communities.", applyUrl: "#" },
+{ title: "Marketing Intern", org: "Partner Business", category: "Internships", type: "Paid internship", location: "Perth, WA", deadline: "Rolling", desc: "Support social content and community campaigns with a paid internship.", applyUrl: "#" },  { title: "Junior Graphic Designer", org: "Partner Business — Creative Studio", category: "Jobs & Work", type: "Contract", location: "Remote / Perth", deadline: "15 Sep 2025", desc: "Support brand and social content for a directory member's growing creative studio.", applyUrl: "#" },
   { title: "Youth Mentorship Co-Facilitator", org: "Ellevation Hub", category: "Collaborations", type: "Volunteer", location: "Joondalup, WA", deadline: "Rolling", desc: "Partner with our Youth Development program to co-facilitate mentorship circles.", applyUrl: "#" },
   { title: "Directory Cross-Promotion Partnership", org: "Open Call", category: "Collaborations", type: "Partnership", location: "Perth, WA", deadline: "30 Sep 2025", desc: "Two or more directory businesses team up on a joint offer or community activation.", applyUrl: "#" },
   { title: "Leadership & Confidence Workshop Series", org: "Ellevation Hub", category: "Professional Development", type: "Workshop", location: "Perth CBD, WA", deadline: "Next intake: Oct 2025", desc: "A 4-week series building executive presence, negotiation, and public speaking skills.", applyUrl: "#" },
@@ -2023,23 +2068,24 @@ function QuickApplicationModal({ listing, onClose }: { listing: OpportunityListi
     e.preventDefault();
     setSending(true);
     try {
-      await submitRegistration({
-        brand: "hub",
-        formTitle: "Opportunity Application",
-        itemLabel: "Opportunity",
-        itemName: listing.title,
-        formSource: "Ellevation Hub — Opportunity Application",
-        fields: {
-          "Full Name": name,
-          "Email": email,
-          "Phone": phone,
-          "Message": message,
-          "Organisation": listing.org,
-          "Type": listing.type,
-          "Location": listing.location,
-          "Deadline": listing.deadline,
-        },
-      });
+    await submitRegistration({
+  brand: "hub",
+  formTitle: "Opportunity Application",
+  itemLabel: "Opportunity",
+  itemName: listing.title,
+  formSource: "Ellevation Hub — Opportunity Application",
+  fields: {
+    "Full Name": name,
+    "Email": email,
+    "Phone": phone,
+    "Message": message,
+    "Organisation": listing.org,
+    "Type": listing.type,
+    "Location": listing.location,
+    "Deadline": listing.deadline,
+  },
+});
+setSubmitted(true);
       setSubmitted(true);
     } catch (err: any) {
       console.error("Hub opportunity error:", err);
@@ -2121,6 +2167,343 @@ function QuickApplicationModal({ listing, onClose }: { listing: OpportunityListi
   );
 }
 
+/* ── Post an Opportunity form (client brief section 5 + 6) ── */
+const POST_OPP_CONFIRMATION =
+  "Thank you for creating opportunities! Your submission has been received and will be reviewed before publication. We will contact you if further information is required.";
+
+function PostOpportunityForm() {
+  const launch = isLaunchOffer();
+  const [type, setType] = useState<"Job" | "Internship">("Job");
+  const [business, setBusiness] = useState("");
+  const [contactName, setContactName] = useState("");
+  const [contactEmail, setContactEmail] = useState("");
+  const [title, setTitle] = useState("");
+  const [location, setLocation] = useState("");
+  const [employmentType, setEmploymentType] = useState("");
+  const [payAmount, setPayAmount] = useState("");
+  const [payBasis, setPayBasis] = useState("");
+  const [superIncluded, setSuperIncluded] = useState("");
+  const [arrangement, setArrangement] = useState("");
+  const [learning, setLearning] = useState("");
+  const [description, setDescription] = useState("");
+  const [closing, setClosing] = useState("");
+  const [packageId, setPackageId] = useState("");
+  const [agreed, setAgreed] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+
+  const packages = type === "Job" ? JOB_PACKAGES : INTERNSHIP_PACKAGES;
+  const chosenPackage = packages.find(p => p.id === packageId);
+  const isPaidInternship = type === "Internship" && arrangement === "Paid";
+  const isUnpaidInternship = type === "Internship" && arrangement !== "" && arrangement !== "Paid";
+  const showPay = type === "Job" || isPaidInternship;
+
+  const changeType = (t: "Job" | "Internship") => {
+    setType(t);
+    setPackageId(""); // package lists differ per type
+    setError("");
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail.trim());
+    if (!business.trim() || !contactName.trim() || !title.trim() || !location.trim() || !description.trim()) {
+      return setError("Please complete all required fields marked *.");
+    }
+    if (!emailOk) return setError("Please enter a valid business email address.");
+    if (type === "Job" && (!employmentType || !payAmount.trim() || !payBasis || !superIncluded)) {
+      return setError("Please complete employment type and pay details, including super.");
+    }
+    if (type === "Internship") {
+      if (!arrangement) return setError("Please select the internship arrangement.");
+      if (isPaidInternship && (!payAmount.trim() || !payBasis)) return setError("Please enter the internship pay details.");
+      if (isUnpaidInternship && !learning.trim()) return setError("Please briefly explain the learning arrangement.");
+    }
+    if (!launch && !packageId) return setError("Please choose a listing package.");
+    if (!agreed) return setError("Please tick the confirmation checkbox.");
+
+    setSending(true);
+    try {
+     await submitOpportunity({
+  opportunityType: type,
+  business,
+  contactName,
+  contactEmail,
+  title,
+  location,
+  employmentType: type === "Job" ? employmentType : "",
+  arrangement: type === "Internship" ? arrangement : "",
+  pay: showPay ? `${payAmount} (${payBasis})` : "",
+  superIncluded: type === "Job" ? superIncluded : "",
+  learning: isUnpaidInternship ? learning : "",
+  description,
+  closing,
+  packageSelected: launch
+    ? "Free launch offer (until 1 March 2027)"
+    : `${chosenPackage?.label} — $${chosenPackage?.price} AUD, ${chosenPackage?.days} days`,
+  agreed,
+});
+      setSubmitted(true);
+    } catch (err) {
+      console.error("Opportunity submission failed:", err);
+      setError("Your submission could not be sent. Please try again.");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <div id="post-opportunity" className="opp-form-card">
+      {submitted ? (
+        <div style={{ textAlign: "center", padding: "32px 0" }}>
+          <h3 className="opp-form-h">Thank you</h3>
+          <p className="opp-form-p">{POST_OPP_CONFIRMATION}</p>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: 20, textAlign: "left" }}>
+          <div style={{ textAlign: "center" }}>
+            <p className="opp-eye">POST AN OPPORTUNITY</p>
+            <h3 className="opp-form-h">Share a job or internship with our community</h3>
+            <p className="opp-form-p">
+              Complete the details below and we'll review your listing before publication. Fields marked * are required.
+            </p>
+          </div>
+
+          <div>
+            <label className="field-label">Opportunity type *</label>
+            <div className="opp-seg">
+              {(["Job", "Internship"] as const).map(t => (
+                <button key={t} type="button" className={type === t ? "on" : ""} onClick={() => changeType(t)}>{t}</button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <label className="field-label" htmlFor="opp-biz">Business or organisation name *</label>
+            <input id="opp-biz" className="form-input" value={business} onChange={e => setBusiness(e.target.value)} />
+          </div>
+
+          <div className="opp-two">
+            <div>
+              <label className="field-label" htmlFor="opp-cn">Contact name *</label>
+              <input id="opp-cn" className="form-input" value={contactName} onChange={e => setContactName(e.target.value)} />
+            </div>
+            <div>
+              <label className="field-label" htmlFor="opp-ce">Business email * (private)</label>
+              <input id="opp-ce" type="email" className="form-input" value={contactEmail} onChange={e => setContactEmail(e.target.value)} />
+            </div>
+          </div>
+
+          <div className="opp-two">
+            <div>
+              <label className="field-label" htmlFor="opp-title">Position title *</label>
+              <input id="opp-title" className="form-input" value={title} onChange={e => setTitle(e.target.value)} />
+            </div>
+            <div>
+              <label className="field-label" htmlFor="opp-loc">Location * (suburb, city or remote)</label>
+              <input id="opp-loc" className="form-input" value={location} onChange={e => setLocation(e.target.value)} />
+            </div>
+          </div>
+
+          {type === "Job" && (
+            <div>
+              <label className="field-label" htmlFor="opp-emp">Employment type *</label>
+              <select id="opp-emp" className="form-input" value={employmentType} onChange={e => setEmploymentType(e.target.value)}>
+                <option value="">Select employment type</option>
+                {EMPLOYMENT_TYPES.map(t => <option key={t}>{t}</option>)}
+              </select>
+            </div>
+          )}
+
+          {type === "Internship" && (
+            <div>
+              <label className="field-label" htmlFor="opp-arr">Internship arrangement *</label>
+              <select id="opp-arr" className="form-input" value={arrangement} onChange={e => setArrangement(e.target.value)}>
+                <option value="">Select arrangement</option>
+                {INTERNSHIP_ARRANGEMENTS.map(t => <option key={t}>{t}</option>)}
+              </select>
+            </div>
+          )}
+
+          {showPay && (
+            <div>
+              <label className="field-label">Pay rate or salary range * (AUD)</label>
+              <div className="opp-two">
+                <input className="form-input" placeholder="e.g. $30–$35 or $75,000–$85,000" value={payAmount} onChange={e => setPayAmount(e.target.value)} />
+                <select className="form-input" value={payBasis} onChange={e => setPayBasis(e.target.value)}>
+                  <option value="">Pay basis</option>
+                  {PAY_BASES.map(t => <option key={t}>{t}</option>)}
+                </select>
+              </div>
+              {type === "Job" && (
+                <select className="form-input" value={superIncluded} onChange={e => setSuperIncluded(e.target.value)}>
+                  <option value="">Superannuation *</option>
+                  <option>Super included in this amount</option>
+                  <option>Super paid in addition</option>
+                </select>
+              )}
+            </div>
+          )}
+
+          {isUnpaidInternship && (
+            <div>
+              <label className="field-label" htmlFor="opp-learn">Briefly explain the learning arrangement *</label>
+              <textarea id="opp-learn" rows={3} className="form-input" style={{ resize: "vertical" }} value={learning} onChange={e => setLearning(e.target.value)} />
+            </div>
+          )}
+
+          <div>
+            <label className="field-label" htmlFor="opp-desc">Role description * (duties, requirements, key details)</label>
+            <textarea id="opp-desc" rows={6} className="form-input" style={{ resize: "vertical" }} value={description} onChange={e => setDescription(e.target.value)} />
+          </div>
+
+          <div>
+            <label className="field-label" htmlFor="opp-close">Closing date (optional)</label>
+            <input id="opp-close" type="date" className="form-input" value={closing} onChange={e => setClosing(e.target.value)} />
+          </div>
+
+          {/* Packages: hidden during launch offer, shown from 2 March 2027 */}
+          {launch ? (
+            <p className="opp-launch-note">
+              Launch offer: your listing is <strong>free</strong> (up to three free listings per business, 30 days each, until 1 March 2027).
+            </p>
+          ) : (
+            <div>
+              <label className="field-label">Listing package *</label>
+              <div style={{ display: "grid", gap: 10 }}>
+                {packages.map(p => (
+                  <label key={p.id} className={`opp-pkg${packageId === p.id ? " on" : ""}`}>
+                    <input type="radio" name="oppPackage" checked={packageId === p.id} onChange={() => setPackageId(p.id)} />
+                    <span><strong>{p.label}</strong> — ${p.price} AUD · {p.days} days</span>
+                  </label>
+                ))}
+              </div>
+              <p className="opp-small">Membership credits are applied before any charge. Prices to be confirmed GST-inclusive.</p>
+            </div>
+          )}
+
+          <label className="field-label" style={{ display: "flex", gap: 10, fontWeight: 500, cursor: "pointer", alignItems: "flex-start" }}>
+            <input type="checkbox" checked={agreed} onChange={e => setAgreed(e.target.checked)} style={{ accentColor: "#4B1E56", marginTop: 3, flexShrink: 0 }} />
+            <span>
+              I confirm this is a genuine opportunity, the advertised pay and conditions comply with applicable Australian workplace laws, and I agree to the listing terms and{" "}
+              <a href="/privacy-policy" target="_blank" rel="noreferrer" style={{ color: "#4B1E56", fontWeight: 600 }}>privacy policy</a>. *
+            </span>
+          </label>
+
+          {error && <p role="alert" className="opp-error">{error}</p>}
+
+          <button type="submit" disabled={sending} className="opp-submit">
+            {sending ? "SENDING..." : "SUBMIT OPPORTUNITY"}
+          </button>
+        </form>
+      )}
+    </div>
+  );
+}
+
+/* ── Fees + benefits + membership (shown on the board page) ── */
+function OpportunityPricing() {
+  const launch = isLaunchOffer();
+  return (
+    <div className="opp-pricing">
+      <p className="opp-eye">LISTING FEES</p>
+      <h3 className="opp-h3">{launch ? "Free Until 1 March 2027" : "Advertising Fees"}</h3>
+      {launch && (
+        <p className="opp-p">
+          Standard Job and Standard Internship Listings are free until 1 March 2027 (Perth time), up to three free listings per business, each active for 30 days. Paid listings start 2 March 2027. Existing free listings stay active until expiry, with no automatic charges.
+        </p>
+      )}
+      <p className="opp-p"><strong>Fees from 2 March 2027 (AUD)</strong></p>
+      <div className="opp-table-wrap">
+        <table className="opp-table">
+          <thead><tr><th>Opportunity</th><th>Package</th><th>Price</th><th>Duration</th></tr></thead>
+          <tbody>
+            {JOB_PACKAGES.map(p => <tr key={p.id}><td>Job</td><td>{p.label}</td><td>${p.price}</td><td>{p.days} days</td></tr>)}
+            {INTERNSHIP_PACKAGES.map(p => <tr key={p.id}><td>Internship</td><td>{p.label}</td><td>${p.price}</td><td>{p.days} days</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+
+      <h4 className="opp-h4">Job listing benefits</h4>
+      <div className="opp-table-wrap">
+        <table className="opp-table">
+          <thead><tr><th>Benefit</th><th>Standard</th><th>Featured</th><th>Premium</th></tr></thead>
+          <tbody>
+            {JOB_BENEFITS.map(r => (
+              <tr key={r.label}><td>{r.label}</td>{r.values.map((v, i) => <td key={i}>{v}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="opp-small">
+        Standard and Featured listings are available for jobs and internships. Premium is for job advertisements only. Featured Internship includes featured placement, collective social media promotion and newsletter inclusion. All listings are hosted on Ellevation Hub.
+      </p>
+
+      <h4 className="opp-h4">Membership listing entitlements</h4>
+      <div className="opp-table-wrap">
+        <table className="opp-table">
+          <thead><tr><th>Membership</th><th>Included listings</th></tr></thead>
+          <tbody>
+            {MEMBERSHIP_LISTING_ENTITLEMENTS.map(m => <tr key={m.tier}><td>{m.tier}</td><td>{m.note}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p className="opp-small">No membership is required for standalone listings.</p>
+    </div>
+  );
+}
+
+const OPP_CSS = `
+.opp-eye{ font-family:'Montserrat',sans-serif; font-size:14px; font-weight:700; letter-spacing:.2em; color:#662369; margin-bottom:12px; }
+.opp-h3{ font-family:'Astrid Regular',serif; font-size:clamp(28px,4vw,40px); color:#4B1E56; margin-bottom:14px; }
+.opp-h4{ font-family:'Astrid Regular',serif; font-size:24px; color:#1a0a2e; margin:32px 0 12px; }
+.opp-p{ font-family:'Montserrat',sans-serif; font-size:18px; line-height:1.7; color:#554866; margin-bottom:14px; }
+.opp-small{ font-family:'Montserrat',sans-serif; font-size:14px; line-height:1.6; color:#6b5a7c; margin-top:10px; }
+
+.opp-hero-btns{ display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-bottom:40px; }
+.opp-btn{ font-family:'Montserrat',sans-serif; font-size:14px; font-weight:700; letter-spacing:.1em; padding:14px 30px; border-radius:100px; border:2px solid #D7B264; background:#D7B264; color:#fff; cursor:pointer; }
+.opp-btn.alt{ background:transparent; color:#4B1E56; border-color:#4B1E56; }
+
+.opp-banner{ display:block; width:100%; max-width:1100px; margin:0 auto 56px; padding:0; border:none; background:none; border-radius:18px; overflow:hidden; cursor:pointer; box-shadow:0 10px 36px rgba(75,30,86,.18); }
+.opp-banner img{ display:block; width:100%; height:auto; }
+.opp-banner:focus-visible{ outline:3px solid #D7B264; outline-offset:3px; }
+
+.opp-pricing{ max-width:1000px; margin:0 auto 64px; text-align:left; }
+.opp-table-wrap{ overflow-x:auto; border:1px solid rgba(124,92,191,.18); border-radius:14px; background:#fff; margin-bottom:32px; }
+.opp-table{ width:100%; min-width:520px; border-collapse:collapse; font-family:'Montserrat',sans-serif; font-size:16px; }
+.opp-table th{ background:#4B1E56; color:#fff; padding:14px; text-align:left; font-weight:600; }
+.opp-table td{ padding:12px 14px; border-top:1px solid rgba(124,92,191,.12); color:#3d2e47; }
+
+.opp-form-card{ max-width:820px; margin:0 auto 64px; background:#fff; border:1.5px solid rgba(124,92,191,.18); border-radius:24px; padding:44px 36px; box-shadow:0 16px 48px rgba(124,92,191,.10); scroll-margin-top:calc(var(--nav-height,96px) + 16px); }
+.opp-form-h{ font-family:'Astrid Regular',serif; font-size:clamp(26px,3.5vw,34px); color:#1a0a2e; margin-bottom:10px; }
+.opp-form-p{ font-family:'Montserrat',sans-serif; font-size:18px; line-height:1.6; color:#554866; }
+.opp-two{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.opp-seg{ display:inline-flex; gap:6px; padding:4px; border:1.5px solid #ded4ee; border-radius:100px; }
+.opp-seg button{ font-family:'Montserrat',sans-serif; font-size:14px; font-weight:700; padding:10px 24px; border:none; border-radius:100px; background:transparent; color:#554866; cursor:pointer; }
+.opp-seg button.on{ background:#D7B264; color:#fff; }
+.opp-pkg{ display:flex; align-items:center; gap:12px; padding:14px 16px; border:1.5px solid rgba(124,92,191,.25); border-radius:14px; cursor:pointer; font-family:'Montserrat',sans-serif; font-size:16px; color:#1a0a2e; width:100%; }
+.opp-pkg.on{ border-color:#4B1E56; background:rgba(75,30,86,.06); }
+.opp-pkg input{ accent-color:#4B1E56; }
+.opp-launch-note{ padding:16px 18px; border-radius:14px; background:rgba(215,178,100,.14); border-left:3px solid #D7B264; font-family:'Montserrat',sans-serif; font-size:16px; line-height:1.6; color:#1a0a2e; }
+.opp-error{ color:#b00020; font-family:'Montserrat',sans-serif; font-size:15px; }
+.opp-submit{ width:100%; padding:18px; border-radius:100px; border:none; background:#D7B264; color:#fff; font-family:'Montserrat',sans-serif; font-size:15px; font-weight:700; letter-spacing:.1em; cursor:pointer; }
+.opp-submit:disabled{ opacity:.7; cursor:not-allowed; }
+@media (max-width:640px){ .opp-two{ grid-template-columns:1fr; } .opp-form-card{ padding:30px 20px; } }
+
+[data-theme="dark"] .opp-h3, [data-theme="dark"] .opp-h4, [data-theme="dark"] .opp-form-h{ color:#e8e0f8; }
+[data-theme="dark"] .opp-p, [data-theme="dark"] .opp-form-p, [data-theme="dark"] .opp-small{ color:#d9a8cd; }
+[data-theme="dark"] .opp-eye{ color:#c9a3d9; }
+[data-theme="dark"] .opp-form-card, [data-theme="dark"] .opp-table-wrap{ background:#1f1330; border-color:rgba(155,109,190,.22); }
+[data-theme="dark"] .opp-table td{ color:#e8ddf5; border-top-color:rgba(155,109,190,.16); }
+[data-theme="dark"] .opp-pkg, [data-theme="dark"] .opp-launch-note{ color:#e8e0f8; }
+[data-theme="dark"] .opp-seg button{ color:#d9a8cd; }
+[data-theme="dark"] .opp-btn.alt{ color:#e8e0f8; border-color:#c9a3d9; }
+`;
+
+
 function OpportunitiesSection({ nav }: { nav: NavFn }) {
   const [activeCategory, setActiveCategory] = useState<OpportunityCategory>("All Openings");
   const [applying, setApplying] = useState<OpportunityListing | null>(null);
@@ -2131,7 +2514,9 @@ function OpportunitiesSection({ nav }: { nav: NavFn }) {
 
   return (
     <section className="hub-opportunities-section" style={op.section}>
-      {/* Decorative ambient blurs, matching Events section styling */}
+      <style>{OPP_CSS}</style>
+
+      {/* Decorative ambient blurs */}
       <div style={{ position: "absolute", top: "-10%", right: "-6%", width: "420px", height: "420px", borderRadius: "50%", background: "radial-gradient(circle, rgba(75,30,86,0.10) 0%, transparent 70%)", pointerEvents: "none" }} />
       <div style={{ position: "absolute", bottom: "-8%", left: "-6%", width: "380px", height: "380px", borderRadius: "50%", background: "radial-gradient(circle, rgba(124,92,191,0.10) 0%, transparent 70%)", pointerEvents: "none" }} />
 
@@ -2139,8 +2524,26 @@ function OpportunitiesSection({ nav }: { nav: NavFn }) {
         <p className="hub-opportunities-eye" style={op.eye}>OPPORTUNITY BOARD</p>
         <h2 className="hub-opportunities-title" style={op.title}>Real Pathways. Real Access.</h2>
         <p className="hub-opportunities-sub" style={op.sub}>
-          From jobs and collaborations to grants, professional development, and member-only openings — the Hub connects members to opportunities that move their goals forward.
+          Discover jobs, internships, grants, business collaborations and professional development opportunities. Whether you’re seeking an opportunity or creating one for others, Ellevation Hub connects people, businesses and communities.
         </p>
+
+        <div className="opp-hero-btns">
+          <button className="opp-btn" onClick={() => document.getElementById("current-openings")?.scrollIntoView({ behavior: "smooth" })}>
+            EXPLORE OPPORTUNITIES
+          </button>
+          <button className="opp-btn alt" onClick={() => document.getElementById("post-opportunity")?.scrollIntoView({ behavior: "smooth" })}>
+            POST AN OPPORTUNITY
+          </button>
+        </div>
+
+        <button
+          type="button"
+          className="opp-banner"
+          aria-label="Hiring or offering internships? Post an opportunity. Advertise for free until 1 March 2027."
+          onClick={() => document.getElementById("post-opportunity")?.scrollIntoView({ behavior: "smooth" })}
+        >
+          <img src={OPPORTUNITY_BANNER} alt="Hiring or Offering Internships? Advertise for FREE until 1 March 2027. No membership required." />
+        </button>
 
         {/* Compact overview of opportunity types */}
         <div className="hub-opportunities-grid" style={op.grid}>
@@ -2156,7 +2559,7 @@ function OpportunitiesSection({ nav }: { nav: NavFn }) {
         <div style={op.divider} />
 
         {/* Live, filterable openings board */}
-        <p className="hub-opportunities-eye" style={op.boardEye}>CURRENT OPENINGS</p>
+        <p id="current-openings" className="hub-opportunities-eye" style={op.boardEye}>CURRENT OPENINGS</p>
         <h3 className="hub-opportunities-title" style={op.boardTitle}>Browse What's Open Right Now</h3>
 
         <div className="hub-opportunities-filter-row" style={op.filterRow}>
@@ -2184,6 +2587,10 @@ function OpportunitiesSection({ nav }: { nav: NavFn }) {
           </div>
         )}
 
+        <div style={op.divider} />
+        <OpportunityPricing />
+        <PostOpportunityForm />
+
         <div style={{ marginTop: 48 }}>
           <button style={op.ctaBtn} onClick={() => nav("membership")}>BECOME A MEMBER FOR FULL ACCESS</button>
         </div>
@@ -2195,9 +2602,6 @@ function OpportunitiesSection({ nav }: { nav: NavFn }) {
     </section>
   );
 }
-
-// ── Event card + quick registration flow ──
-
 // ── Event card + Grid/List view (same UI as Ms. Ellevation) ──
 type HubEventsView = "grid" | "list";
 
@@ -3124,16 +3528,16 @@ const op: Record<string, React.CSSProperties> = {
   container: { maxWidth: 1140, margin: "0 auto", textAlign: "center", position: "relative", zIndex: 1 },
   eye: { fontFamily: "'Montserrat',sans-serif", fontSize: "14px", fontWeight: 700, color: "#662369", letterSpacing: "0.2em", marginBottom: 16 },
   title: { fontFamily: "'Astrid Regular', serif", fontWeight: 700, fontSize: "clamp(36px,5vw,52px)", color: "#4B1E56", marginBottom: 16, lineHeight: 1.1 },
-  sub: { fontFamily: "'Montserrat',sans-serif", fontSize: "18px", color: "#554866", lineHeight: 1.8, maxWidth: 640, margin: "0 auto 40px" },
+  sub: { fontFamily: "'Montserrat',sans-serif", fontSize: "18px", color: "#554866", lineHeight: 1.8, maxWidth: 640, margin: "0 auto 48px" },
 
   // Compact "type" overview cards
-  grid: { display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 14, marginBottom: 60 },
-  card: { padding: "18px 16px", background: "#fff", borderRadius: 14, textAlign: "left", border: "1px solid rgba(124, 92, 191, 0.15)", transition: "all 0.2s ease" },
+  grid: { display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 14, marginBottom: 60, alignItems: "stretch" },
+  card: { padding: "18px 16px", background: "#fff", borderRadius: 14, textAlign: "left", border: "1px solid rgba(124, 92, 191, 0.15)", display: "flex", flexDirection: "column", transition: "all 0.2s ease" },
   icon: { fontSize: "1.15rem", color: "#4B1E56", marginBottom: 8 },
   cardTitle: { fontFamily: "'Astrid Regular',serif", fontSize: "22px", color: "#1a0a2e", marginBottom: 4 },
   cardText: { fontFamily: "'Montserrat',sans-serif", fontSize: "18px", color: "#554866", lineHeight: 1.5 },
 
-  divider: { height: 1, background: "rgba(75,30,86,0.14)", margin: "0 0 40px", maxWidth: 1100, marginLeft: "auto", marginRight: "auto" },
+  divider: { height: 1, background: "rgba(75,30,86,0.14)", margin: "0 auto 32px" },
 
   boardEye: { fontFamily: "'Montserrat',sans-serif", fontSize: "14px", fontWeight: 700, color: "#662369", letterSpacing: "0.2em", marginBottom: 12 },
   boardTitle: { fontFamily: "'Astrid Regular', serif", fontWeight: 700, fontSize: "clamp(32px,4.5vw,52px)", color: "#4B1E56", marginBottom: 32 },
@@ -3143,7 +3547,7 @@ const op: Record<string, React.CSSProperties> = {
   filterBtnActive: { background: "#D7B264", borderColor: "#D7B264", color: "#fff", boxShadow: "0 4px 16px rgba(215,35,143,0.30)" },
 
   // Live opportunity listing cards
-  listGrid: { display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 20, textAlign: "left" },
+  listGrid: { display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 20, textAlign: "left", alignItems: "stretch" },
   listCard: { padding: "24px 24px", background: "#fff", borderRadius: 18, border: "1px solid rgba(124, 92, 191, 0.15)", display: "flex", flexDirection: "column", boxShadow: "0 4px 16px rgba(124,92,191,0.05)", transition: "all 0.2s ease" },
   listBadgeRow: { display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" as const, marginBottom: 12 },
   typeBadge: { display: "inline-block", fontFamily: "'Montserrat',sans-serif", fontSize: "0.66rem", fontWeight: 700, letterSpacing: "0.06em", color: "#fff", background: "#1a0a2e", padding: "5px 12px", borderRadius: 100 },
@@ -3158,11 +3562,11 @@ const op: Record<string, React.CSSProperties> = {
   ctaBtn: { fontFamily: "'Montserrat',sans-serif", fontSize: "14px", fontWeight: 700, letterSpacing: "0.1em", padding: "14px 32px", borderRadius: 100, border: "none", background: "#D7B264", color: "#fff", cursor: "pointer", boxShadow: "0 4px 20px rgba(215,35,143,0.30)" },
 
   // Quick-apply modal
-  modalOverlay: { position: "fixed", inset: 0, background: "rgba(26,10,46,0.55)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20, zIndex: 1000 },
-  modalCard: { background: "#fff", borderRadius: 22, padding: "36px 32px", maxWidth: 440, width: "100%", position: "relative", boxShadow: "0 24px 64px rgba(26,10,46,0.35)" },
+  modalOverlay: { position: "fixed", inset: 0, background: "rgba(26,10,46,0.55)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "20px 16px", zIndex: 1000 },
+  modalCard: { background: "#fff", borderRadius: 22, padding: "36px 32px", maxWidth: 440, width: "100%", maxHeight: "90vh", overflowY: "auto", position: "relative", boxShadow: "0 24px 64px rgba(26,10,46,0.35)" },
   modalClose: { position: "absolute", top: 16, right: 16, width: 30, height: 30, borderRadius: "50%", border: "none", background: "#f6f3fa", color: "#554866", fontSize: "0.85rem", cursor: "pointer" },
   modalEyebrow: { display: "inline-block", fontFamily: "'Montserrat',sans-serif", fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.1em", color: "#8a5a97", marginBottom: 10 },
-  modalTitle: { fontFamily: "'Astrid Regular',serif", fontSize: "1.5rem", color: "#1a0a2e", marginBottom: 10, textAlign: "left" },
+  modalTitle: { fontFamily: "'Astrid Regular',serif", fontSize: "1.5rem", color: "#1a0a2e", marginBottom: 10, textAlign: "left", paddingRight: 30 },
   modalSub: { fontFamily: "'Montserrat',sans-serif", fontSize: "0.85rem", color: "#554866", lineHeight: 1.6, textAlign: "left" },
   modalSubmitBtn: { fontFamily: "'Montserrat',sans-serif", fontSize: "14px", fontWeight: 700, letterSpacing: "0.1em", padding: "14px", borderRadius: 100, border: "none", background: "#D7B264", color: "#fff", cursor: "pointer", marginTop: 4 },
 };
