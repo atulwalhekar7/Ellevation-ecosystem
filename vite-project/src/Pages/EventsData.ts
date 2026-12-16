@@ -131,9 +131,8 @@ ticketOptions: [
     earlyBirdEnds: "2027-01-01T00:00:00+08:00", // Early Bird ends 31 Dec 2026 (Perth time)
     earlyBirdNote: "Early Bird prices until 31 Dec 2026",
     ticketOptions: [
-      {
+           {
         id: "a1", label: "1 Adult",
-        earlyUrl: "https://buy.stripe.com/9B68wQc662No8jAahv8Zq0n", earlyPrice: "$10",
         standardUrl: "https://buy.stripe.com/4gMeVe2vwbjU43k9dr8Zq0v", standardPrice: "$10",
       },
       {
@@ -141,9 +140,8 @@ ticketOptions: [
         earlyUrl: "https://buy.stripe.com/8x200keee4Vw43kdtH8Zq0l", earlyPrice: "$20",
         standardUrl: "https://buy.stripe.com/6oU8wQ2vwds27fw75j8Zq0u", standardPrice: "$25",
       },
-      {
+    {
         id: "vip", label: "1 VIP Child",
-        earlyUrl: "https://buy.stripe.com/00w3cweeegEe1Vcahv8Zq0m", earlyPrice: "$40",
         standardUrl: "https://buy.stripe.com/00w3cweeegEe1Vcahv8Zq0m", standardPrice: "$40",
       },
       {

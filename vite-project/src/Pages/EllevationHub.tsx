@@ -2527,7 +2527,7 @@ function OpportunitiesSection({ nav }: { nav: NavFn }) {
           Discover jobs, internships, grants, business collaborations and professional development opportunities. Whether you’re seeking an opportunity or creating one for others, Ellevation Hub connects people, businesses and communities.
         </p>
 
-        <div className="opp-hero-btns">
+              <div className="opp-hero-btns">
           <button className="opp-btn" onClick={() => document.getElementById("current-openings")?.scrollIntoView({ behavior: "smooth" })}>
             EXPLORE OPPORTUNITIES
           </button>
@@ -2536,14 +2536,7 @@ function OpportunitiesSection({ nav }: { nav: NavFn }) {
           </button>
         </div>
 
-        <button
-          type="button"
-          className="opp-banner"
-          aria-label="Hiring or offering internships? Post an opportunity. Advertise for free until 1 March 2027."
-          onClick={() => document.getElementById("post-opportunity")?.scrollIntoView({ behavior: "smooth" })}
-        >
-          <img src={OPPORTUNITY_BANNER} alt="Hiring or Offering Internships? Advertise for FREE until 1 March 2027. No membership required." />
-        </button>
+        {/* ⬇️ Banner yahan se hata diya — ab Current Openings heading ke niche hai */}
 
         {/* Compact overview of opportunity types */}
         <div className="hub-opportunities-grid" style={op.grid}>
@@ -2558,10 +2551,23 @@ function OpportunitiesSection({ nav }: { nav: NavFn }) {
 
         <div style={op.divider} />
 
-        {/* Live, filterable openings board */}
+        {/* CURRENT OPENINGS */}
         <p id="current-openings" className="hub-opportunities-eye" style={op.boardEye}>CURRENT OPENINGS</p>
-        <h3 className="hub-opportunities-title" style={op.boardTitle}>Browse What's Open Right Now</h3>
 
+        {/* ✅ Banner — Current Openings heading ke niche */}
+        <button
+          type="button"
+          className="opp-banner"
+          aria-label="Hiring or offering internships? Post an opportunity. Advertise for free until 1 March 2027."
+          onClick={() => document.getElementById("post-opportunity")?.scrollIntoView({ behavior: "smooth" })}
+        >
+          <img src={OPPORTUNITY_BANNER} alt="Hiring or Offering Internships? Advertise for FREE until 1 March 2027. No membership required." />
+        </button>
+
+        {/* Banner ke niche heading */}
+        {/* <h3 className="hub-opportunities-title" style={op.boardTitle}>Browse What's Open Right Now</h3> */}
+
+        {/* 🚫 COMMENTED OUT: filter buttons + listing cards
         <div className="hub-opportunities-filter-row" style={op.filterRow}>
           {OPPORTUNITY_CATEGORIES.map(cat => (
             <button
@@ -2586,6 +2592,7 @@ function OpportunitiesSection({ nav }: { nav: NavFn }) {
             ))}
           </div>
         )}
+        */}
 
         <div style={op.divider} />
         <OpportunityPricing />

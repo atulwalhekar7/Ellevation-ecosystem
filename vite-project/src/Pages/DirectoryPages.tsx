@@ -1061,14 +1061,14 @@ export function JoinDirectorySection({ nav }: { nav: NavFn }) {
                     </fieldset>
                   )}
 
-                  <div className="dc-row">
+                  {/* <div className="dc-row">
                     <div><label className="dc-label" htmlFor="j-web">Website (optional)</label>
                       <input id="j-web" type="url" className="dc-input" placeholder="https://" value={website} onChange={e => setWebsite(e.target.value)} />
                       <p className="dc-hint">Private admin field.</p></div>
                     <div><label className="dc-label" htmlFor="j-soc">Social media (optional)</label>
                       <input id="j-soc" className="dc-input" value={social} onChange={e => setSocial(e.target.value)} />
                       <p className="dc-hint">Private admin field.</p></div>
-                  </div>
+                  </div> */}
                   <div><label className="dc-label" htmlFor="j-svc">Services (optional)</label>
                     <input id="j-svc" className="dc-input" placeholder="e.g. Brand Strategy, Creative Services" value={services} onChange={e => setServices(e.target.value)} /></div>
 
