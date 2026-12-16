@@ -2033,25 +2033,25 @@ function ProgramsSection({ nav }: { nav: NavFn }) {
 }
 
 /* ── Opportunity listing card + quick-apply flow ── */
-function OpportunityListingCard({ o, onApply }: { o: OpportunityListing; onApply: (o: OpportunityListing) => void })
- {
+// function OpportunityListingCard({ o, onApply }: { o: OpportunityListing; onApply: (o: OpportunityListing) => void })
+//  {
   
-  return (
-    <div className="hub-opportunities-list-card" style={op.listCard}>
-      <div style={op.listBadgeRow}>
-        <span style={op.typeBadge}>{o.type}</span>
-        <span style={op.categoryPill}>{o.category}</span>
-      </div>
-      <p style={op.listMeta}>{o.org} · {o.location}</p>
-      <h3 className="hub-opportunities-list-title" style={op.listTitle}>{o.title}</h3>
-      <p className="hub-opportunities-list-text" style={op.listText}>{o.desc}</p>
-      <div style={op.listFooterRow}>
-        <span style={op.deadline}>Deadline: {o.deadline}</span>
-        <button style={op.applyBtn} onClick={() => onApply(o)}>APPLY NOW</button>
-      </div>
-    </div>
-  );
-}
+//   return (
+//     <div className="hub-opportunities-list-card" style={op.listCard}>
+//       <div style={op.listBadgeRow}>
+//         <span style={op.typeBadge}>{o.type}</span>
+//         <span style={op.categoryPill}>{o.category}</span>
+//       </div>
+//       <p style={op.listMeta}>{o.org} · {o.location}</p>
+//       <h3 className="hub-opportunities-list-title" style={op.listTitle}>{o.title}</h3>
+//       <p className="hub-opportunities-list-text" style={op.listText}>{o.desc}</p>
+//       <div style={op.listFooterRow}>
+//         <span style={op.deadline}>Deadline: {o.deadline}</span>
+//         <button style={op.applyBtn} onClick={() => onApply(o)}>APPLY NOW</button>
+//       </div>
+//     </div>
+//   );
+// }
 
 /* Quick-apply modal — lightweight interest-capture step for the demo
    opportunity board (hands off to the listing's own applyUrl). Not wired to
@@ -2505,12 +2505,12 @@ const OPP_CSS = `
 
 
 function OpportunitiesSection({ nav }: { nav: NavFn }) {
-  const [activeCategory, setActiveCategory] = useState<OpportunityCategory>("All Openings");
+  // const [activeCategory, setActiveCategory] = useState<OpportunityCategory>("All Openings");
   const [applying, setApplying] = useState<OpportunityListing | null>(null);
 
-  const filteredListings = activeCategory === "All Openings"
-    ? OPPORTUNITY_LISTINGS
-    : OPPORTUNITY_LISTINGS.filter(o => o.category === activeCategory);
+  // const filteredListings = activeCategory === "All Openings"
+  //   ? OPPORTUNITY_LISTINGS
+  //   : OPPORTUNITY_LISTINGS.filter(o => o.category === activeCategory);
 
   return (
     <section className="hub-opportunities-section" style={op.section}>

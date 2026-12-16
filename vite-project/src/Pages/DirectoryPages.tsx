@@ -786,8 +786,8 @@ export function JoinDirectorySection({ nav }: { nav: NavFn }) {
   const [locations, setLocations] = useState<string[]>([]);
   const [description, setDescription] = useState("");
   const [contribution, setContribution] = useState("");
-  const [website, setWebsite] = useState("");
-  const [social, setSocial] = useState("");
+const [website] = useState("");
+const [social] = useState("");
   const [services, setServices] = useState("");
   const [avail, setAvail] = useState<string[]>([]);
   const [noPortrait, setNoPortrait] = useState(false);
