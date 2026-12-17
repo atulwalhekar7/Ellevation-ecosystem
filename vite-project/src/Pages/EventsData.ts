@@ -59,7 +59,7 @@ export const EVENT_CTA = "Register your interest now";
 export const EVENTS: EventItem[] = [
   /* 01 */
   {
-    id: "village-exchange-2027-01-15",
+id: "ellevation-networking-event",
     date: "Fri 15 Jan 2027",
     brand: "Ellevation Hub & Ms. Ellevation",
     category: "Business & Networking",
@@ -117,7 +117,7 @@ ticketOptions: [
   /* 02 */
   {
     // TODO: confirm booking details (source also lists a duplicate backup date)
-    id: "little-hearts-2027-01-30",
+id: "young-ellevation-celebration-2027",
     date: "Sat 30 Jan 2027",
     brand: "Ellevation Hub",
     category: "Children & Youth",
@@ -199,7 +199,7 @@ ticketOptions: [
   /* 03 */
   {
     // TODO: confirm proposed 2027 theme "Recognise Her. Make Room."
-    id: "i-am-wow-2027-03-27",
+id: "i-am-wow-2027",
     date: "Sat 27 Mar 2027",
     brand: "Ms. Ellevation",
     category: "Workshops & Leadership",
