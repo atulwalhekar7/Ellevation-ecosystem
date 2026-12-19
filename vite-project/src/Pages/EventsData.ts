@@ -15,6 +15,9 @@ export type EventCategory = typeof EVENT_CATEGORIES[number];
 import VILLAGE_EXCHANGE_IMG from "../assets/EventImg/Ellevation Networking Event 1365 × 540.png";
 import LITTLE_HEARTS_IMG from "../assets/EventImg/Young Ellevation Celebration Ellevation 1365 × 540.png";
 import I_AM_WOW_IMG from "../assets/_74A8820.jpg";
+import NETWORKING_CARD_IMG from "../assets/EventImg/Ellevation Networking Event.png";
+import YOUNG_ELLEVATION_CARD_IMG from "../assets/EventImg/Young Ellevation Celebration.png";
+import I_AM_WOW_CARD_IMG from "../assets/_74A8820.jpg";
 
 
 export type TicketOption = {
@@ -39,7 +42,8 @@ export type EventItem = {
   venue?: string;
   address?: string;
   priceFrom?: string;
-  image?: string;         // per-event image (import path)
+image?: string;         // banner image (listing + detail page)
+cardImage?: string; 
   imageAlt?: string;      // alt text for image
   ticketUrl?: string;     // external ticket link (add ONLY when approved + active)
    ticketOptions?: TicketOption[]; // dropdown tickets (Stripe links per group)
@@ -65,6 +69,8 @@ id: "ellevation-networking-event",
     category: "Business & Networking",
     title: "Ellevation Networking Event",
       image: VILLAGE_EXCHANGE_IMG,
+      cardImage: NETWORKING_CARD_IMG,
+
     desc: "New Year. New Connections. Endless Possibilities. Your next business opportunity, collaboration or meaningful connection could begin with one conversation. Expand your network, exchange ideas and discover new opportunities at Ellevation Networking Event.",
     time: "3:30 PM",
     venue: "Hillview Intercultural Community Centre",
@@ -123,6 +129,8 @@ id: "young-ellevation-celebration-2027",
     category: "Children & Youth",
     title: "Young Ellevation Celebration 2027",
      image: LITTLE_HEARTS_IMG, 
+     cardImage: YOUNG_ELLEVATION_CARD_IMG,
+
     desc: "Young Ellevation. Big Personalities. Endless Potential. Get dressed up, meet new friends, enjoy exciting activities, entertainment, prizes and giveaways at a special celebration where every child is encouraged to know their worth. One Event. Two Experiences. Something special for children and parents.",
     time: "12:00 PM",
     venue: "Indian Community Centre (ICC)",
@@ -205,6 +213,7 @@ id: "i-am-wow-2027",
     category: "Workshops & Leadership",
     title: "I AM WOW 2027",
      image: I_AM_WOW_IMG,   
+     cardImage: I_AM_WOW_CARD_IMG,
     desc: "Recognise Her. Make Room. An inspiring celebration of women, their journeys, their value and their potential. Connect with incredible women, celebrate who you are and discover opportunities to move forward with confidence.",
     overview: [
       "Every woman deserves to be recognised, valued and given room to grow, contribute and lead. I AM WOW is Ms Ellevation’s signature women’s experience, bringing women from different backgrounds, generations and walks of life together to celebrate their journeys, recognise their strengths and explore new possibilities.",

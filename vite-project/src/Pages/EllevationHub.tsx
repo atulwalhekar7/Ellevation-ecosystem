@@ -16,6 +16,7 @@ import HUB_EVENT_IMAGE from "../assets/EventImg/Young Ellevation Celebration.png
 import MIX_EVENT_IMAGE from "../assets/EventImg/Ellevation Networking Event.png";
 import OPPORTUNITY_BANNER from "../assets/Internship Opportunities for Everyone.png";
 import { submitOpportunity } from "../Emailjs/combinedMail";
+import UpcomingEventsCarousel from "../Components/UpcomingEventsCarousel";
 // Hub page: Hub events + joint events (Ms-only events hide)
 const HUB_EVENTS = EVENTS.filter(e => e.brand !== "Ms. Ellevation");
 const getEventImage = (e: EventItem): string =>
@@ -762,6 +763,16 @@ function HomeSection({ nav }: { nav: NavFn }) {
           </div>
         </div>
       </section>
+
+      {/* 2b ── UPCOMING EVENTS CAROUSEL */}
+<UpcomingEventsCarousel
+  context="hub"
+  viewAllHref="/hub?page=events"
+  heading="Upcoming Events & Experiences"
+  subtext="Connect, learn and explore new opportunities through our business, family and community events."
+/>
+
+
 
       {/* 3 ── FOR EVERYONE */}
       <section className="hub-about-section hub-about-plain" style={ab.sectionWhite}>
@@ -3719,6 +3730,14 @@ export default function EllevationHub() {
         @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes floatBlob { 0%, 100% { transform: translate(0,0) scale(1); } 33% { transform: translate(20px,-15px) scale(1.04); } 66% { transform: translate(-10px,10px) scale(0.97); } }
         button:hover { opacity: 0.9; transform: translateY(-1px); }
+        .uec .uec__arrow:hover,
+.uec .uec__arrow:active {
+  transform: translateY(-50%);
+  opacity: 1;
+}
+.uec .uec__arrow:disabled:hover {
+  opacity: 0.35;
+}
         button:active { transform: translateY(0); }
 
         [data-theme="dark"] .hub-programs-chip {
@@ -4479,8 +4498,17 @@ export default function EllevationHub() {
 {page === "join-directory" && <JoinDirectorySection nav={nav} />}
         {page === "programs"      && <ProgramsSection nav={nav} />}
         {page === "opportunities" && <OpportunitiesSection nav={nav} />}
-{page === "events"        && <EventsSection nav={nav} events={HUB_EVENTS} />}
-        {page === "impact"        && <ImpactSection />}
+{page === "events" && (
+  <>
+    <EventsSection nav={nav} events={HUB_EVENTS} />
+<UpcomingEventsCarousel
+  context="hubEvents"
+  viewAllHref="/ms-ellevation?page=events"
+  heading="Other Upcoming Events Across Our Ecosystem"
+  subtext="Discover more opportunities to connect, learn and celebrate across Ellevation Hub and Ms Ellevation."
+/>
+  </>
+)}        {page === "impact"        && <ImpactSection />}
         {page === "connect"       && <ConnectSection />}
         {page === "register"      && <RegisterSection />}
       </div>

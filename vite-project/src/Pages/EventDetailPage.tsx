@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import EventInterestModal from "./EventInterestModal";
 import { EVENTS, type EventItem } from "./EventsData";
 import DEFAULT_IMAGE from "../../src/assets/Ms Ellevation/_74A8938.jpg";
 import { TicketPicker, TicketBookButton } from "./TicketPicker";
+import UpcomingEventsCarousel from "../Components/UpcomingEventsCarousel";
 
-const href = (e: EventItem) => `/events/${e.id}`;
 
 const Pin = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -93,9 +93,11 @@ export default function EventDetailPage() {
     : "Venue to be announced";
   const timeText = event.time ?? "Time to be confirmed";
 
-  const related = EVENTS.filter(e => e.id !== event.id && e.brand === event.brand).slice(0, 3);
-  const more = related.length ? related : EVENTS.filter(e => e.id !== event.id).slice(0, 3);
-
+  // "View All" goes to the events page of the pathway that hosts this event
+  const viewAllHref =
+    event.brand.includes("Ms. Ellevation") && !/hub/i.test(event.brand)
+      ? "/ms-ellevation?page=events"
+      : "/hub?page=events";
   const ticketBtn = (extra = "") =>
   event.ticketUrl ? (
     <a href={event.ticketUrl} target="_blank" rel="noreferrer" className={`evd-btn ${extra}`}>
@@ -227,20 +229,14 @@ export default function EventDetailPage() {
       </div>
 
       {/* ───────── MORE EVENTS ───────── */}
-      <section className="evd-more">
-        <div className="evd-wrap">
-          <h2 className="evd-h2" style={{ marginBottom: 22 }}>More events you may like</h2>
-          <div className="evd-more-grid">
-            {more.map(m => (
-              <Link key={m.id} to={href(m)} className="evd-more-card">
-                <span className="evd-more-date">{m.date}</span>
-                <span className="evd-more-title">{m.title}</span>
-                <span className="evd-more-brand">{m.brand}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+          {/* ───────── UPCOMING EVENTS CAROUSEL ───────── */}
+      <UpcomingEventsCarousel
+        context="detail"
+        excludeId={event.id}
+        viewAllHref={viewAllHref}
+        heading="Other Upcoming Events Across Our Ecosystem"
+        subtext="Explore more upcoming events and experiences within our community."
+      />
 
       {/* Mobile / tablet sticky action bar */}
       <div className="evd-mobilebar">
@@ -278,8 +274,7 @@ export default function EventDetailPage() {
 }
 
 const EVD_CSS = `
-.evd-root, .evd-root *{ box-sizing:border-box; margin:0; padding:0; }
-.evd-root{ font-family:'Montserrat',sans-serif; background:#F7F4FA; color:#51465C; min-height:100vh; overflow-x:hidden; }
+EVD_CSS.evd-root{ font-family:'Montserrat',sans-serif; background:#F7F4FA; color:#51465C; min-height:100vh; overflow-x:hidden; }
 .evd-wrap{ max-width:1180px; margin:0 auto; padding:0 24px; width:100%; }
 
 /* ── Banner ── */

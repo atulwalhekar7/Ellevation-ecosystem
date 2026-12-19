@@ -14,6 +14,7 @@ import homeImage2 from "../assets/Ms Ellevation/AdobeStock_497266942.jpeg";
 import homeImage3 from "../assets/Ms Ellevation/AdobeStock_589576704.jpeg";
 import homeImage4 from "../assets/Ms Ellevation/AdobeStock_1271539281.jpeg";
 import { EVENTS, EVENT_CATEGORIES, EVENT_CTA } from "./EventsData";
+import UpcomingEventsCarousel from "../Components/UpcomingEventsCarousel";
 import type { EventItem, EventCategory } from "./EventsData";
 import EventInterestModal from "./EventInterestModal";
 import EVENT_IMAGE_1 from "../assets/EventImg/Ellevation Networking Event.png";
@@ -2030,7 +2031,12 @@ function EventsPage() {
           )}
         </div>
       </section>
-
+ <UpcomingEventsCarousel
+  context="msEvents"
+  viewAllHref="/hub?page=events"
+  heading="Other Upcoming Events Across Our Ecosystem"
+  subtext="Discover more opportunities to connect, learn and celebrate across Ellevation Hub and Ms Ellevation."
+/>
       {registering && (
         <EventInterestModal
           event={registering}
@@ -3695,7 +3701,15 @@ a.msev-btn { text-decoration: none; }
           <ImpactStatementSection />
           <CommunitySection nav={nav} />
           <PathwaysSection />
-         <ClosingCtaSection
+
+<UpcomingEventsCarousel
+  context="ms"
+  viewAllHref="/ms-ellevation?page=events"
+  heading="Upcoming Events & Experiences"
+  subtext="Come together, make meaningful connections and discover experiences that support your personal and professional journey."
+/>
+
+                <ClosingCtaSection
   nav={nav}
   title="Your Next Chapter"
   body="Join a community where women are supported to discover their voice, build confidence, strengthen leadership, and create meaningful impact."

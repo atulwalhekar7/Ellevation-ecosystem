@@ -5,6 +5,7 @@ import Ellevationpaths from '../Components/Ellevationpaths';
 import CommunityVoice from "../Components/CommunityVoice";
 import FinalInvitationSection from '../Components/Finalinvitationsection';
 import EcosystemPromoSection from "../Components/EcosystemPromoSection";
+import UpcomingEventsCarousel from "../Components/UpcomingEventsCarousel";
 
 export default function Home() {
   useEffect(() => {
@@ -34,6 +35,12 @@ export default function Home() {
       {/* <VideoSection />
       <EllevationAbout /> */}
       <Ellevationpaths />
+    <UpcomingEventsCarousel
+  context="main"
+  viewAllHref="/event"
+  heading="What's Happening Across Our Ecosystem"
+  subtext="Discover upcoming events and experiences for individuals, families, professionals, businesses and communities."
+/>
       <CommunityVoice />
       <FinalInvitationSection />
       <EcosystemPromoSection />

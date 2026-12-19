@@ -1,0 +1,418 @@
+/* src/Components/UpcomingEventsCarousel.css */
+/* Matches EllevationPaths.tsx: Astrid Regular + Montserrat, plum / magenta / gold, light + dark mode */
+
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap");
+
+/* Same font file as EllevationPaths.tsx, so it also loads on pages where that component is not shown */
+@font-face {
+  font-family: "Astrid Regular";
+  src: url("/fonts/AstridRegular.woff2") format("woff2"),
+       url("/fonts/AstridRegular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.uec {
+  --uec-plum: #4b1e56;
+  --uec-plum-mid: #662369;
+  --uec-magenta: #c81e6b;
+  --uec-ink: #1a0a2e;
+  --uec-text: #554866;
+  --uec-gold: #d7b264;
+  --uec-gold-hover: #35143d;
+  --uec-card-bg: rgba(255, 255, 255, 0.75);
+  --uec-card-bg-hover: #ffffff;
+  --uec-card-border: rgba(124, 92, 191, 0.15);
+  --uec-card-border-hover: rgba(124, 92, 191, 0.4);
+  --uec-media-bg: #ede7f5;
+  --uec-gap: 28px;
+
+  background: linear-gradient(180deg, #f6f3fa 0%, #ede7f5 100%);
+  padding: 50px 24px;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
+
+.uec__inner {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+/* ───────── Heading ───────── */
+
+.uec__header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 48px;
+}
+
+.uec__heading {
+  font-family: "Astrid Regular", serif;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--uec-plum);
+  margin: 0;
+}
+
+.uec__subtext {
+  font-family: "Montserrat", sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--uec-text);
+  margin: 16px 0 0;
+}
+
+/* ───────── Carousel ───────── */
+
+.uec__carousel {
+  position: relative;
+  padding: 0 22px; /* room for arrows on desktop */
+}
+
+.uec__track {
+  display: flex;
+  gap: var(--uec-gap);
+  margin: 0;
+  padding: 10px 4px 18px; /* space so the hover lift and shadow are not clipped */
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.uec__track::-webkit-scrollbar {
+  display: none;
+}
+
+.uec__card {
+  flex: 0 0 calc((100% - var(--uec-gap) * (var(--uec-visible, 3) - 1)) / var(--uec-visible, 3));
+  scroll-snap-align: start;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--uec-card-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--uec-card-border);
+  border-radius: 28px;
+  box-shadow: 0 10px 30px rgba(124, 92, 191, 0.04);
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+    background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.uec__card:hover,
+.uec__card:focus-within {
+  transform: translateY(-6px);
+  background: var(--uec-card-bg-hover);
+  border-color: var(--uec-card-border-hover);
+  box-shadow: 0 30px 60px rgba(124, 92, 191, 0.12), 0 12px 24px rgba(124, 92, 191, 0.04);
+}
+
+/* Gradient bar on top, same as the Paths cards */
+.uec__card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 1;
+  background: linear-gradient(90deg, #662369, #4b1e56);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.uec__card:hover::before,
+.uec__card:focus-within::before {
+  opacity: 1;
+}
+
+/* Same image proportions on every card, no layout shift while loading */
+.uec__media {
+  aspect-ratio: 16 / 9;
+  background: var(--uec-media-bg);
+}
+.uec__media img,
+.uec__media-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.uec__media-fallback {
+  background: linear-gradient(135deg, #4b1e56, #662369);
+}
+
+.uec__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 22px 26px 28px;
+}
+
+.uec__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--uec-magenta);
+}
+.uec__date::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--uec-magenta);
+}
+
+.uec__brand {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uec-plum-mid);
+}
+
+.uec__title {
+  margin: 4px 0 20px;
+  font-family: "Astrid Regular", serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--uec-ink);
+  transition: color 0.3s ease;
+}
+.uec__card:hover .uec__title,
+.uec__card:focus-within .uec__title {
+  color: var(--uec-plum);
+}
+
+/* Gold button, same as the Paths cards */
+.uec__cta {
+  margin-top: auto; /* button sits at the bottom of every card */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  background: var(--uec-gold);
+  border: none;
+  border-radius: 14px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(90, 63, 160, 0.2);
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s, gap 0.2s;
+}
+.uec__cta:hover {
+  background: var(--uec-gold-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(75, 30, 86, 0.3);
+  gap: 12px;
+}
+
+/* ───────── Arrows ───────── */
+
+.uec__arrow {
+  position: absolute;
+  top: 40%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  color: #ffffff;
+  background: var(--uec-plum);
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(75, 30, 86, 0.25);
+  transform: translateY(-50%);
+  transition: opacity 0.15s ease, background-color 0.2s ease;
+}
+.uec__arrow:hover:not(:disabled) {
+  background: var(--uec-gold-hover);
+}
+.uec__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.uec__arrow--prev {
+  left: -10px;
+}
+.uec__arrow--next {
+  right: -10px;
+}
+
+/* ───────── View all ───────── */
+
+.uec__footer {
+  margin-top: 28px;
+  text-align: center;
+}
+.uec__viewall {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--uec-plum);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  transition: gap 0.2s, color 0.2s;
+}
+.uec__viewall:hover {
+  color: var(--uec-plum-mid);
+  gap: 12px;
+}
+
+/* ───────── Keyboard focus ───────── */
+
+.uec a:focus-visible,
+.uec button:focus-visible,
+.uec__track:focus-visible {
+  outline: 3px solid var(--uec-plum);
+  outline-offset: 3px;
+}
+.uec__cta:focus-visible {
+  outline-color: var(--uec-gold-hover);
+  box-shadow: 0 0 0 3px #ffffff;
+}
+
+/* ───────── Tablet / mobile ───────── */
+
+@media (max-width: 868px) {
+  .uec__heading {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 639px) {
+  .uec {
+    padding: 40px 16px;
+    --uec-gap: 18px;
+  }
+  .uec__carousel {
+    padding: 0;
+  }
+  .uec__body {
+    padding: 20px 20px 24px;
+  }
+  .uec__title {
+    font-size: 24px;
+  }
+  .uec__arrow {
+    width: 40px;
+    height: 40px;
+  }
+  .uec__arrow--prev {
+    left: 6px;
+  }
+  .uec__arrow--next {
+    right: 6px;
+  }
+}
+
+/* ═══════════════════════════════════════
+   Dark mode (site toggles data-theme="dark" on <html>)
+   ═══════════════════════════════════════ */
+
+[data-theme="dark"] .uec {
+  --uec-card-bg: rgba(75, 30, 86, 0.35);
+  --uec-card-bg-hover: rgba(75, 30, 86, 0.55);
+  --uec-card-border: rgba(255, 255, 255, 0.12);
+  --uec-card-border-hover: rgba(255, 255, 255, 0.25);
+  --uec-media-bg: #2a1535;
+  background: linear-gradient(180deg, #0d0614 0%, #160d22 100%);
+}
+[data-theme="dark"] .uec__heading,
+[data-theme="dark"] .uec__title {
+  color: #ffffff;
+}
+[data-theme="dark"] .uec__subtext {
+  color: #cbd5e1;
+}
+[data-theme="dark"] .uec__brand {
+  color: #c9a3d9;
+}
+[data-theme="dark"] .uec__date {
+  color: #f08cb8;
+}
+[data-theme="dark"] .uec__date::before {
+  background: #f08cb8;
+}
+[data-theme="dark"] .uec__card {
+  box-shadow: none;
+}
+[data-theme="dark"] .uec__card:hover,
+[data-theme="dark"] .uec__card:focus-within {
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] .uec__card:hover .uec__title,
+[data-theme="dark"] .uec__card:focus-within .uec__title {
+  color: #d9b8e8;
+}
+[data-theme="dark"] .uec__cta:hover {
+  background: #6b3179;
+}
+[data-theme="dark"] .uec__arrow {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+[data-theme="dark"] .uec__arrow:hover:not(:disabled) {
+  background: #6b3179;
+}
+[data-theme="dark"] .uec__viewall {
+  color: #d9b8e8;
+}
+[data-theme="dark"] .uec__viewall:hover {
+  color: #ffffff;
+}
+[data-theme="dark"] .uec a:focus-visible,
+[data-theme="dark"] .uec button:focus-visible,
+[data-theme="dark"] .uec__track:focus-visible {
+  outline-color: #d9b8e8;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .uec__card,
+  .uec__cta,
+  .uec__arrow,
+  .uec__viewall {
+    transition: none;
+  }
+  .uec__card:hover,
+  .uec__card:focus-within,
+  .uec__cta:hover {
+    transform: none;
+  }
+  .uec .uec__arrow:hover,
+.uec .uec__arrow:active {
+  transform: translateY(-50%);
+  opacity: 1;
+  filter: none;
+}
+.uec .uec__arrow:disabled:hover {
+  opacity: 0.35;
+}
+}
