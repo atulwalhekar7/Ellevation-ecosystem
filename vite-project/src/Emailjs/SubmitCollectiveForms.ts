@@ -31,6 +31,7 @@ export type CollectivePayload = {
   formSource: string;
   fields: Record<string, string | undefined>;
   sections?: CollectiveSection[];
+  attachments?: Record<string, string>; 
 };
 
 const BRAND_NAMES = {
@@ -157,9 +158,13 @@ async function sendCollectiveEmail(p: CollectivePayload) {
     summary_html: "",
     // Purane feedback code ki tarah table ke andar wrap, taaki template mein kuch badalna na pade
     details_html: `<table style="width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;">${buildDetailsHtml(
+      
       p.fields,
       p.sections
+      
     )}</table>`,
+        ...p.attachments,                         // 👈 nayi line
+
   };
 
   try {

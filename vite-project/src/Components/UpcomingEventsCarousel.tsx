@@ -55,9 +55,9 @@ export default function UpcomingEventsCarousel({
   excludeId,
   excludeIds,
   limit,
-  viewAllHref = "/events",
-  getEventHref = (event) => `/events/${event.id}`,
-  events: eventsOverride,
+  // viewAllHref = "/Event",
+  getEventHref = () => "/Event",
+    events: eventsOverride,
 }: Props) {
   const headingId = useId();
   const trackRef = useRef<HTMLUListElement>(null);
@@ -210,7 +210,7 @@ export default function UpcomingEventsCarousel({
         </div>
 
       <div className="uec__footer">
-  <Link className="uec__viewall" to={viewAllHref}>
+        <Link className="uec__viewall" to="/Event">
     View All Upcoming Events
   </Link>
 </div>

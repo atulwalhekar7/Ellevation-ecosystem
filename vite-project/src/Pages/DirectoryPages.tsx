@@ -739,6 +739,26 @@ const HUB_ENTITLEMENTS = [
 const MAX_IMG_BYTES = 5 * 1024 * 1024;
 const IMG_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
+async function toEmailImage(file: File): Promise<string> {
+  const img = await createImageBitmap(file);
+  let size = 900;
+  let data = "";
+  do {
+    const scale = Math.min(1, size / Math.max(img.width, img.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.width * scale);
+    canvas.height = Math.round(img.height * scale);
+    const ctx = canvas.getContext("2d")!;
+    ctx.fillStyle = "#fff"; // transparent logo ke liye white background
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    data = canvas.toDataURL("image/jpeg", 0.8);
+    size -= 150;
+  } while (data.length > 230_000 && size >= 300);
+  return data;
+}
+
+
 function useImagePick() {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState("");
@@ -845,15 +865,15 @@ const [social] = useState("");
 
     setSending(true);
     try {
-      // TODO(backend): upload portrait/logo to storage, create the listing as "Pending review",
-      // and take payment for paid packages (Stripe etc.) BEFORE submitting for review.
-      // EmailJS cannot carry the image files, so only file names are sent for now.
+            const portraitData = portrait.file ? await toEmailImage(portrait.file) : "";
+      const logoData = logo.file ? await toEmailImage(logo.file) : "";
       await submitDirectoryForm({
         brand: "hub",
         formTitle: "Directory Listing Application",
         itemLabel: "Package",
         itemName: pkg.name,
         formSource: "Ellevation Hub — Directory Listing Application",
+                attachments: { portrait_file: portraitData, logo_file: logoData },
         fields: {
           "Package": pkg.name,
           "Billing": pkg.annual === 0 ? "Free" : billing === "annual" ? "Annual" : "Monthly",
