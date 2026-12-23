@@ -95,9 +95,9 @@ export default function EventDetailPage() {
 
   // "View All" goes to the events page of the pathway that hosts this event
   const viewAllHref =
-    event.brand.includes("Ms. Ellevation") && !/hub/i.test(event.brand)
+    event.brand.includes("Ms. Ellevation") && !/ellevation-hub/i.test(event.brand)
       ? "/ms-ellevation?page=events"
-      : "/hub?page=events";
+      : "/ellevation-hub?page=events";
   const ticketBtn = (extra = "") =>
   event.ticketUrl ? (
     <a href={event.ticketUrl} target="_blank" rel="noreferrer" className={`evd-btn ${extra}`}>

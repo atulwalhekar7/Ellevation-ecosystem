@@ -13,7 +13,7 @@ export default function EcosystemPromoSection() {
         <CategoryPromoCard
           category="The Ellevation Collective"
           showCategory={false}
-          onClaim={() => navigate("/hub?page=join-directory")}
+          onClaim={() => navigate("/ellevation-hub?page=join-directory")}
         />
       </div>
     </div>

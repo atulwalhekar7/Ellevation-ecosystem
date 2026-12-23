@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 
 import EllevationNavbar from './Components/Navbar';
 import Footer from './Components/Footer';
@@ -32,7 +32,7 @@ function App() {
   const { pathname } = useLocation();
 const hideNavbar = [
   "/",
-  "/hub",
+  "/ellevation-hub",
   "/ms-ellevation",
   "/ellevationhub-business-profile",
 ].includes(pathname);
@@ -59,7 +59,8 @@ const hideFooter = pathname === "/ellevationhub-business-profile";
       
         <Route path="/contact" element={<Contact />} />
         <Route path="/ms-ellevation" element={<MsEllevation />} />
-        <Route path="/hub" element={<EllevationHub />} />
+        <Route path="/ellevation-hub" element={<EllevationHub />} />
+        <Route path="/hub" element={<Navigate to="/ellevation-hub" replace />} />
         <Route path="/your-journey" element={<Journey />} />
         <Route path="/Event" element={<Event />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />

@@ -13,7 +13,7 @@ type NavItem = {
 const navItems: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Ellevation Hub", href: "/hub" },
+  { label: "Ellevation Hub", href: "/ellevation-hub" },
   { label: "Ms Ellevation", href: "/ms-ellevation" },
   { label: "Conversations", href: "/Conversations" },
   { label: "Events", href: "/Event" },

@@ -350,7 +350,7 @@ const FinalInvitationSection = () => {
             </h2>
 
          <div className="fi-buttons">
-  <a href="/hub" className="fi-btn-primary">
+  <a href="/ellevation-hub" className="fi-btn-primary">
     Ellevation Hub <span className="fi-arrow">→</span>
   </a>
   <a href="/ms-ellevation" className="fi-btn-secondary">

@@ -14,7 +14,7 @@ const footerLinks = [
       { label: "Home", href: "/" },
       { label: "Main Website", href: "https://www.ellevationhub.com.au" },
       { label: "About", href: "/about" },
-      { label: "Ellevation Hub", href: "/hub" },
+      { label: "Ellevation Hub", href: "/ellevation-hub" },
       { label: "Ms Ellevation", href: "/ms-ellevation" },
       { label: "Conversations", href: "https://www.ellevationhub.com.au/Conversations" },
       { label: "Events", href: "/Event" },
@@ -25,15 +25,15 @@ const footerLinks = [
   {
     heading: "Ellevation Hub",
     links: [
-      { label: "Home", href: "/hub" },
-      { label: "About", href: "/hub?page=about" },
-      { label: "Membership", href: "/hub?page=membership" },
-      { label: "Directory", href: "/hub?page=directory" },
-      { label: "Programs", href: "/hub?page=programs" },
-      { label: "Opportunities", href: "/hub?page=opportunities" },
-      { label: "Events", href: "/hub?page=events" },
-      { label: "Impact", href: "/hub?page=impact" },
-      { label: "Connect", href: "/hub?page=connect" },
+      { label: "Home", href: "/ellevation-hub" },
+      { label: "About", href: "/ellevation-hub?page=about" },
+      { label: "Membership", href: "/ellevation-hub?page=membership" },
+      { label: "Directory", href: "/ellevation-hub?page=directory" },
+      { label: "Programs", href: "/ellevation-hub?page=programs" },
+      { label: "Opportunities", href: "/ellevation-hub?page=opportunities" },
+      { label: "Events", href: "/ellevation-hub?page=events" },
+      { label: "Impact", href: "/ellevation-hub?page=impact" },
+      { label: "Connect", href: "/ellevation-hub?page=connect" },
     ],
   },
   {
@@ -458,7 +458,7 @@ export default function EllevationFooter() {
           <div style={{ maxWidth: "500px" }}>
             {/* Both brand logos: Ellevation Hub first, then Ms Ellevation */}
             <div className="footer-logos">
-              <Link to="/hub" className="footer-logo-link" aria-label="Ellevation Hub">
+              <Link to="/ellevation-hub" className="footer-logo-link" aria-label="Ellevation Hub">
                 <img src={ellevationHubLogo} alt="Ellevation Hub logo" />
               </Link>
               <span className="footer-logo-divider" aria-hidden="true" />

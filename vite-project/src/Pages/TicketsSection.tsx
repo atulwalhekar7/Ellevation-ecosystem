@@ -277,7 +277,7 @@ export function TicketsSection({ nav }: { nav: (p: "connect" | "tickets") => voi
 
 /* ───────────────────────── Booking confirmation page ─────────────────────────
    Stripe redirects here after payment:
-   /hub?page=booking-success&offer=<id>&session_id=cs_...                       */
+   /ellevation-hub?page=booking-success&offer=<id>&session_id=cs_...                       */
 export function BookingSuccessSection({ nav }: { nav: (p: "home" | "connect" | "tickets") => void }) {
   const [params] = useSearchParams();
   const offers = useOffers();

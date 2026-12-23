@@ -107,7 +107,7 @@ export function formatDateLabel(text: string): string {
 
 /** Works out the pathway from the brand text, for example "Ellevation Hub & Ms. Ellevation" → joint. */
 export function getPathway(brand: string): Pathway {
-  const hasHub = /hub/i.test(brand);
+  const hasHub = /ellevation-hub/i.test(brand);
   const hasMs = /\bms\.?\s*ellevation/i.test(brand);
   if (hasHub && hasMs) return "joint";
   if (hasMs) return "ms";

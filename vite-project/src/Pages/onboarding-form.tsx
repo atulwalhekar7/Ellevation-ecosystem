@@ -403,7 +403,7 @@ export default function OnboardingForm() {
       <style>{CSS}</style>
 
       <header className="ob-hero">
-        <Link to="/hub" className="ob-back">← Back to Ellevation Hub</Link>
+        <Link to="/ellevation-hub" className="ob-back">← Back to Ellevation Hub</Link>
         <h1>Founding Business Onboarding Form</h1>
         <p>
           Thank you for joining the Ellevation Hub Founding Business Program. Complete the details below to
@@ -419,7 +419,7 @@ export default function OnboardingForm() {
               Your Founding Business onboarding form has been received. Our team will review it and be in touch
               about your listing.
             </p>
-            <Link to="/hub">Back to Ellevation Hub</Link>
+            <Link to="/ellevation-hub">Back to Ellevation Hub</Link>
           </div>
         ) : (
           <form onSubmit={handleSubmit}>

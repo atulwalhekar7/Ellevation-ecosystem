@@ -2033,7 +2033,7 @@ function EventsPage() {
       </section>
  <UpcomingEventsCarousel
   context="msEvents"
-  viewAllHref="/hub?page=events"
+  viewAllHref="/ellevation-hub?page=events"
   heading="Other Upcoming Events Across Our Ecosystem"
   subtext="Discover more opportunities to connect, learn and celebrate across Ellevation Hub and Ms Ellevation."
 />

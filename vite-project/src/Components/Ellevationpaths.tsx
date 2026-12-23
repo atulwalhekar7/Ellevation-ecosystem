@@ -42,7 +42,7 @@ const paths: Path[] = [
       "Professional & Business Development",
     ],
     cta: "Become a Member",
-    route: "/hub",
+    route: "/ellevation-hub",
     logoLight: ellevationHubLogoLight,
     logoDark: ellevationHubLogoDark,
   },
@@ -303,7 +303,7 @@ margin: "0 0 28px",
 
          <div className="ellevation-hero-actions" style={{ display: "flex", gap: "14px", flexWrap: "wrap" }}>
   <Link
-    to="/hub"
+    to="/ellevation-hub"
     className="ellevation-cta-primary"
     style={{
       background: "#D7B264",

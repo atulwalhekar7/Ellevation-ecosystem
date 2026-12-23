@@ -893,7 +893,7 @@ function CTASection() {
     <p className="cta-desc" style={{ fontFamily: "'Montserrat',sans-serif", fontSize: 18, color: "#554866", lineHeight: 1.65, margin: 0 }}>
       For individuals, professionals, entrepreneurs, businesses, organisations, and communities seeking connection, opportunity, visibility, and impact.
     </p>
-    <a href="/hub" style={{ textDecoration: "none", marginTop: "auto" }}>
+    <a href="/ellevation-hub" style={{ textDecoration: "none", marginTop: "auto" }}>
       <CTABtn label="Join Ellevation Hub" primary={false} />
     </a>
   </div>

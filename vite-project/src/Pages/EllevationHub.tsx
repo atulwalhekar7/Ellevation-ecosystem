@@ -151,7 +151,7 @@ const HOME_ECOSYSTEM: { eyebrow: string; title: string; desc: string; route: str
     eyebrow: "Building Opportunity",
     title: "Ellevation Hub",
     desc: "Creating pathways, partnerships, opportunities, and connections for individuals, families, professionals, businesses, and communities.",
-    route: "/hub",
+    route: "/ellevation-hub",
   },
   {
     eyebrow: "Building the Woman",
@@ -767,7 +767,7 @@ function HomeSection({ nav }: { nav: NavFn }) {
       {/* 2b ── UPCOMING EVENTS CAROUSEL */}
 <UpcomingEventsCarousel
   context="hub"
-  viewAllHref="/hub?page=events"
+  viewAllHref="/ellevation-hub?page=events"
   heading="Upcoming Events & Experiences"
   subtext="Connect, learn and explore new opportunities through our business, family and community events."
 />
@@ -796,7 +796,7 @@ function HomeSection({ nav }: { nav: NavFn }) {
               <button
                 key={item.title}
                 onClick={() => {
-                  if (item.route === "/hub") {
+                  if (item.route === "/ellevation-hub") {
                     // Already on Hub home: make sure we're on "home" and scroll to the top
                     nav("home");
                     window.scrollTo({ top: 0, behavior: "smooth" });
