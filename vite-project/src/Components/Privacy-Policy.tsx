@@ -270,8 +270,8 @@ export default function PrivacyPolicyPage() {
           >
             <p style={{ fontFamily: "'Montserrat',sans-serif", fontSize: 18, color: "#3a2e50", lineHeight: 1.7, margin: 0 }}>
               Questions about this Privacy Policy? Contact us at{" "}
-              <a href="mailto:privacy@msellevation.com" style={{ color: "#9b7db8", fontWeight: 600, textDecoration: "underline" }}>
-                privacy@msellevation.com
+              <a href="mailto: hello@ellevationhub.com.au" style={{ color: "#9b7db8", fontWeight: 600, textDecoration: "underline" }}>
+                hello@ellevationhub.com.au
               </a>
             </p>
           </div>
